@@ -1,0 +1,1 @@
+{"id":"baseline","prompt":"baseline.txt","rag":false,"hitl":false,"strict":false,"max_steps":1,"max_retries":0,"retriever":"lexical"}

@@ -1,0 +1,2 @@
+# Install in separate environment using official Airflow constraints for Python.
+apache-airflow==2.10.5

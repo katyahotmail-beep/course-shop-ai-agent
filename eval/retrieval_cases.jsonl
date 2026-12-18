@@ -1,0 +1,17 @@
+{"question": "Как узнают покупателя по email?", "target": "identity"}
+{"question": "Куда приходят деньги?", "target": "refund"}
+{"question": "Порог выдачи сертификата", "target": "certificate"}
+{"question": "Разрешено передать курс другу?", "target": "restrictions"}
+{"question": "Дедлайн домашних заданий", "target": "structure"}
+{"question": "Стоимость Python для анализа данных", "target": "python"}
+{"question": "Будут оконные функции SQL?", "target": "sql"}
+{"question": "Кто ведёт Kubernetes?", "target": "docker"}
+{"question": "Кому подойдёт машинное обучение?", "target": "ml"}
+{"question": "Работа с Git", "target": "git"}
+{"question": "Нагрузка по статистике", "target": "statistics"}
+{"question": "Когда начинается разработка ИИ-агентов?", "target": "agents"}
+{"question": "Цена Linux", "target": "linux"}
+{"question": "Кто преподаёт продвинутый Python?", "target": "advanced"}
+{"question": "Какое оборудование нужно для LLM?", "target": "llm"}
+{"question": "Где скачать приложение магазина?", "target": null}
+{"question": "Погода в субботу", "target": null}

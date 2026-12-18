@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv*
+runtime
+artifacts
+__pycache__
+**/__pycache__
+*.pyc
+airflow-home

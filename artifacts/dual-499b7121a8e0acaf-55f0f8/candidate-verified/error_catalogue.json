@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "evidence_type": "real_local_qwen",
+  "eval_sha256": "0a7c9e5d19eb4e6b36f053d0a021fa8373038e02ebc3c890fb44ef6535938095",
+  "version": {
+    "profile": "candidate-verified",
+    "model": "qwen3.6-27b",
+    "model_revision": "unspecified",
+    "retriever": "lexical",
+    "prompt_sha256": "d4330ee4e0aecd43d5b4e5d4e4b915db9cfc250e21a60db1cedada65802c8376",
+    "profile_sha256": "8212723fb1dd6328b25886662bda09e81d8dca0904a3b73df3d26e82849e5233",
+    "generation": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "timeout": 240.0
+    },
+    "limits": {
+      "max_model_calls": 3,
+      "max_output_tokens_per_call": 8192,
+      "max_read_retries": 1,
+      "max_tool_calls": 4
+    },
+    "source_hash": "2389bacc4c05e15e783fc4dcc52b57434cc09e03a3e46139e36a1d7863bb46fb",
+    "data_sha256": {
+      "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+      "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+      "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+      "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+    },
+    "release_id": null
+  },
+  "failed_rows": 0,
+  "entries": [],
+  "note": "Only synthetic case input and metadata. First observable signal is a hypothesis, not established cause."
+}

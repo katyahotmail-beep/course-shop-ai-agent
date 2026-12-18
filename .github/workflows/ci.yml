@@ -1,0 +1,42 @@
+name: Тесты и проверка сервиса без Qwen
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код проекта
+        uses: actions/checkout@v5
+      - name: Настроить Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+      - name: Запустить автоматические тесты
+        run: python -m unittest discover -v
+      - name: Проверить правила допуска к выпуску на тестовых данных
+        run: python -m pipeline.gate --self-test
+      - name: Проверить сохранённые результаты выпусков при наличии
+        run: python -m ops.ci
+      - name: Оценить поиск по документам
+        run: python -m eval.retrieval_benchmark --output runtime/retrieval-ci.json
+      - name: Сравнить профили автономно
+        run: python -m eval.campaign
+      - name: Собрать образ Docker и проверить API в контейнере
+        run: |
+          docker build --build-arg BUILD_COMMIT="$GITHUB_SHA" -t shop-agent:ci .
+          docker run --rm shop-agent:ci python -m unittest tests.test_agent.AgentTests.test_api -v
+      - name: Запустить демонстрационный сервис и проверить ответы по HTTP
+        shell: bash
+        run: |
+          docker run -d --name shop-agent-offline -p 127.0.0.1:8081:8080 shop-agent:ci python -m uvicorn app.demo_service:create_demo_app --factory --host 0.0.0.0 --port 8080
+          trap 'docker rm -f shop-agent-offline' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8081/health; then break; fi
+            sleep 1
+          done
+          python -m app.smoke --url http://127.0.0.1:8081

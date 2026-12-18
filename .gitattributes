@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+
+artifacts/experiments/** -text -eol
+artifacts/airflow/** -text -eol
+artifacts/deployment/** -text -eol
+artifacts/monitoring/** -text -eol
+artifacts/registry/** -text -eol
+shop/shop.sql -text -eol
+shop/courses.md -text -eol
+shop/rules.md -text -eol
+artifacts/dual-*/** -text -eol

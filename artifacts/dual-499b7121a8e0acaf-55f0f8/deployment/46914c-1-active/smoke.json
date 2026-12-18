@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "evidence_type": "live_docker_smoke",
+  "collected_at": "2026-12-18T20:41:59.973927+00:00",
+  "image_tag": "course-dual-api:4ddb9a63f118",
+  "image_id": "sha256:00250afd0f3308962490cb7080120d023666462478cd01e268eb31f6f1b5fc7d",
+  "repo_digests": [
+    "course-dual-api@sha256:00250afd0f3308962490cb7080120d023666462478cd01e268eb31f6f1b5fc7d"
+  ],
+  "container_id": "c78021d8ce2480847d175b16d9a0289fc882a53ad01a1f16ec2d3216ec1ca6b6",
+  "release": {
+    "release_id": "shop-agent-v2",
+    "run_id": "822767b2ed6e454b909850eb69eeda32",
+    "registry_version": "2",
+    "git_commit": "4ddb9a63f118c35822be7c64f7b2f196596d1de8",
+    "version_fingerprint": "d055621908284ade289a19791b82b26ddaf80b511437fc8a6dd97a76bb6c6f55",
+    "evaluation_sha256": "a47c946dbe86456e5bca8f768070772c1e0e458082ee1559dc1d23a0795e124e",
+    "model": "qwen3.6-27b",
+    "model_revision": "unspecified"
+  },
+  "smoke": {
+    "health": "ok",
+    "version": {
+      "profile": "candidate-verified",
+      "model": "qwen3.6-27b",
+      "model_revision": "unspecified",
+      "retriever": "lexical",
+      "prompt_sha256": "d4330ee4e0aecd43d5b4e5d4e4b915db9cfc250e21a60db1cedada65802c8376",
+      "profile_sha256": "8212723fb1dd6328b25886662bda09e81d8dca0904a3b73df3d26e82849e5233",
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout": 240.0
+      },
+      "limits": {
+        "max_model_calls": 3,
+        "max_output_tokens_per_call": 8192,
+        "max_read_retries": 1,
+        "max_tool_calls": 4
+      },
+      "source_hash": "2389bacc4c05e15e783fc4dcc52b57434cc09e03a3e46139e36a1d7863bb46fb",
+      "data_sha256": {
+        "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+        "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+        "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+        "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+      },
+      "release_id": "shop-agent-v2",
+      "version_fingerprint": "d055621908284ade289a19791b82b26ddaf80b511437fc8a6dd97a76bb6c6f55"
+    },
+    "http_contract": {
+      "invalid_input": 422,
+      "missing_credentials": 200
+    },
+    "main_request": "ok",
+    "request_id": "b742dcc2faa745a698a5896e77d2581c",
+    "metrics": {
+      "latency_ms": 2084.01,
+      "input_chars": 26,
+      "output_chars": 54,
+      "model_calls": 1,
+      "tool_calls": 1,
+      "tool_retry_count": 0,
+      "tokens_estimated": false,
+      "cache_reported_calls": 0,
+      "prompt_tokens": 355,
+      "completion_tokens": 156,
+      "cached_prompt_tokens": null
+    },
+    "scenarios": {
+      "order": {
+        "request_id": "b742dcc2faa745a698a5896e77d2581c",
+        "code": "order",
+        "metrics": {
+          "latency_ms": 2084.01,
+          "input_chars": 26,
+          "output_chars": 54,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "tool_retry_count": 0,
+          "tokens_estimated": false,
+          "cache_reported_calls": 0,
+          "prompt_tokens": 355,
+          "completion_tokens": 156,
+          "cached_prompt_tokens": null
+        }
+      },
+      "grounded_document": {
+        "request_id": "1c50dd1ae736408c984e2c6ddf3648e2",
+        "code": "doc_answer",
+        "metrics": {
+          "latency_ms": 1696.03,
+          "input_chars": 31,
+          "output_chars": 354,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "tool_retry_count": 0,
+          "tokens_estimated": false,
+          "cache_reported_calls": 0,
+          "prompt_tokens": 355,
+          "completion_tokens": 119,
+          "cached_prompt_tokens": null
+        }
+      },
+      "unanswerable_refusal": {
+        "request_id": "af068e84fa704aa6bd5dde4b025fe274",
+        "code": "doc_not_found",
+        "metrics": {
+          "latency_ms": 1318.78,
+          "input_chars": 37,
+          "output_chars": 56,
+          "model_calls": 1,
+          "tool_calls": 1,
+          "tool_retry_count": 0,
+          "tokens_estimated": false,
+          "cache_reported_calls": 0,
+          "prompt_tokens": 354,
+          "completion_tokens": 86,
+          "cached_prompt_tokens": null
+        }
+      }
+    }
+  }
+}

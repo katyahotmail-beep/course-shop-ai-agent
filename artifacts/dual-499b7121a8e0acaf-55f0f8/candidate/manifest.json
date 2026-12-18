@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-12-18T20:41:05.043260+00:00",
+  "inputs": {
+    "schema_version": 5,
+    "gate_policy": {
+      "absolute_core_rate": 0.85,
+      "max_core_loss": 1,
+      "max_regressed_core_pairs": 1
+    },
+    "profile": "candidate",
+    "version": {
+      "profile": "candidate",
+      "model": "qwen3.6-27b",
+      "model_revision": "unspecified",
+      "retriever": "lexical",
+      "prompt_sha256": "d4330ee4e0aecd43d5b4e5d4e4b915db9cfc250e21a60db1cedada65802c8376",
+      "profile_sha256": "0f52e7c661dee091fe40723524691479ea4ef3d287757e372925b79ddcd81763",
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "timeout": 240.0
+      },
+      "limits": {
+        "max_model_calls": 3,
+        "max_output_tokens_per_call": 8192,
+        "max_read_retries": 0,
+        "max_tool_calls": 3
+      },
+      "source_hash": "2389bacc4c05e15e783fc4dcc52b57434cc09e03a3e46139e36a1d7863bb46fb",
+      "data_sha256": {
+        "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+        "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+        "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+        "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+      },
+      "release_id": null
+    },
+    "git_commit": "4ddb9a63f118c35822be7c64f7b2f196596d1de8",
+    "git_tag": "untagged",
+    "git_dirty": false,
+    "python": "3.11.11",
+    "packages": {
+      "fastapi": "0.115.12",
+      "httpx": "0.28.1",
+      "uvicorn": "0.34.2",
+      "pydantic": "2.11.3",
+      "python-dotenv": "1.1.0",
+      "mlflow": "2.22.0"
+    },
+    "eval_sha256": "0a7c9e5d19eb4e6b36f053d0a021fa8373038e02ebc3c890fb44ef6535938095",
+    "eval_files": {
+      "cases.jsonl": "15e5cf8638194ba3e80af756615a8c8acba45234ee86bae494986611559480f7",
+      "holdout.jsonl": "00cf14d8951875ae811019b840e8413696a6dc5efe2451147a355a176e0c4026",
+      "course_regression.jsonl": "e6c7e906421a2c67eb9f19e1c1e24f17f8da82842a5460e7a973bbd0da89825c"
+    },
+    "data_sha256": {
+      "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+      "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+      "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+      "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+    },
+    "provider": {
+      "type": "local_qwen_openai_compatible",
+      "scheme": "http",
+      "port": 11434,
+      "path": "/v1",
+      "model_id": "qwen3.6-27b",
+      "model_revision": "unspecified",
+      "weights_version_note": "QWEN_MODEL_REVISION is operator-declared; record exact provider digest when available"
+    },
+    "command": "python -m pipeline.lifecycle run --profile candidate --run-dir <run-dir>",
+    "seed": "not supplied by compatible API; temperature fixed, nondeterminism possible",
+    "repeats": 3
+  }
+}

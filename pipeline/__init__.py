@@ -1,0 +1,1 @@
+"""Versioned, gated lifecycle pipeline."""

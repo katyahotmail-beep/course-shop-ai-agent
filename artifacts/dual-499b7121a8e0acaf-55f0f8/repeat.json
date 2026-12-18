@@ -1,0 +1,24 @@
+{
+  "dag_id": "shop_agent_lifecycle",
+  "run_id": "manual__2025-02-01T00:04:00+00:00",
+  "profile": "candidate-verified",
+  "state": "success",
+  "tasks": {
+    "prepare": "success",
+    "evaluate": "success",
+    "validate": "success",
+    "publish": "success"
+  },
+  "dependencies": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  }
+}

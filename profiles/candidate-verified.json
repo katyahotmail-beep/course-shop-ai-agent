@@ -1,0 +1,1 @@
+{"id":"candidate-verified","prompt":"candidate.txt","rag":true,"hitl":true,"strict":true,"max_steps":3,"max_retries":2,"retriever":"lexical","max_tool_retries":1,"prefer_request_keywords":true}

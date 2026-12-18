@@ -1,0 +1,12 @@
+{
+  "measured_at": {
+    "baseline": "2026-12-18T20:14:12.893388+00:00",
+    "candidate": "2026-12-18T20:22:19.123963+00:00",
+    "candidate-verified": "2026-12-18T20:30:58.434061+00:00"
+  },
+  "import_python": "3.11.18",
+  "integration_commit": "4ddb9a63f118c35822be7c64f7b2f196596d1de8",
+  "measurement_command": "python start.py live",
+  "source_hash": "2389bacc4c05e15e783fc4dcc52b57434cc09e03a3e46139e36a1d7863bb46fb",
+  "note": "Imported by exact source and dataset hashes. No inference in Airflow. Import environment may differ from measurement host."
+}

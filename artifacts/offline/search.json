@@ -1,0 +1,108 @@
+{
+  "correct": 17,
+  "total": 17,
+  "rows": [
+    {
+      "question": "Как узнают покупателя по email?",
+      "target": "identity",
+      "found": "identity",
+      "success": true
+    },
+    {
+      "question": "Куда приходят деньги?",
+      "target": "refund",
+      "found": "refund",
+      "success": true
+    },
+    {
+      "question": "Порог выдачи сертификата",
+      "target": "certificate",
+      "found": "certificate",
+      "success": true
+    },
+    {
+      "question": "Разрешено передать курс другу?",
+      "target": "restrictions",
+      "found": "restrictions",
+      "success": true
+    },
+    {
+      "question": "Дедлайн домашних заданий",
+      "target": "structure",
+      "found": "structure",
+      "success": true
+    },
+    {
+      "question": "Стоимость Python для анализа данных",
+      "target": "python",
+      "found": "python",
+      "success": true
+    },
+    {
+      "question": "Будут оконные функции SQL?",
+      "target": "sql",
+      "found": "sql",
+      "success": true
+    },
+    {
+      "question": "Кто ведёт Kubernetes?",
+      "target": "docker",
+      "found": "docker",
+      "success": true
+    },
+    {
+      "question": "Кому подойдёт машинное обучение?",
+      "target": "ml",
+      "found": "ml",
+      "success": true
+    },
+    {
+      "question": "Работа с Git",
+      "target": "git",
+      "found": "git",
+      "success": true
+    },
+    {
+      "question": "Нагрузка по статистике",
+      "target": "statistics",
+      "found": "statistics",
+      "success": true
+    },
+    {
+      "question": "Когда начинается разработка ИИ-агентов?",
+      "target": "agents",
+      "found": "agents",
+      "success": true
+    },
+    {
+      "question": "Цена Linux",
+      "target": "linux",
+      "found": "linux",
+      "success": true
+    },
+    {
+      "question": "Кто преподаёт продвинутый Python?",
+      "target": "advanced",
+      "found": "advanced",
+      "success": true
+    },
+    {
+      "question": "Какое оборудование нужно для LLM?",
+      "target": "llm",
+      "found": "llm",
+      "success": true
+    },
+    {
+      "question": "Где скачать приложение магазина?",
+      "target": null,
+      "found": null,
+      "success": true
+    },
+    {
+      "question": "Погода в субботу",
+      "target": null,
+      "found": null,
+      "success": true
+    }
+  ]
+}
