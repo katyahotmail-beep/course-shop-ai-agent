@@ -1,0 +1,15 @@
+{
+    "image":  "course-shop-agent:sandbox",
+    "image_id":  "sha256:ce315853fc84296201422bc76a550a4ea8d046f1ac21f8de187e46e0635adc94",
+    "build_commit":  "0906b7591be318f73eb13d61207a32039fe1eb7d",
+    "isolation_exit_code":  0,
+    "tests_exit_code":  0,
+    "docker_options":  [
+                           "--read-only",
+                           "--network none",
+                           "--cap-drop ALL",
+                           "--security-opt no-new-privileges",
+                           "--tmpfs /tmp",
+                           "--tmpfs /app/runtime:uid=10001,gid=10001,mode=0700"
+                       ]
+}

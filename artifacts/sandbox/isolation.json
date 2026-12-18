@@ -1,0 +1,18 @@
+{
+  "user_id": 10001,
+  "non_root": true,
+  "build_commit": "0906b7591be318f73eb13d61207a32039fe1eb7d",
+  "protected_/app/app": true,
+  "protected_/app/shop": true,
+  "protected_/etc": true,
+  "protected_/app/prompts": true,
+  "runtime_writable": true,
+  "no_env_file": true,
+  "no_api_key": true,
+  "network_interfaces": [
+    "lo"
+  ],
+  "network_isolated": true,
+  "no_docker_socket": true,
+  "passed": true
+}
