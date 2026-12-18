@@ -29,10 +29,6 @@ def main():
         call("eval.limits")
         return call("eval.campaign")
     env=args.env_file or ROOT/".env"
-    if not args.env_file and not env.exists():
-        old=Path("C:/course-support-agent-reviewed/.env")
-        if os.name=="nt" and old.is_file():
-            env=old
     if args.mode=="chat":
         if env.is_file() or args.env_file:
             from eval.campaign import configure

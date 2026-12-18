@@ -1,4 +1,4 @@
-"""Orchestrate the two courses from one measured campaign, on a Windows Docker host."""
+"""Validate measurements and deploy the selected agent on Docker Desktop."""
 import argparse
 import json
 import os
@@ -41,7 +41,7 @@ def find_input(path):
 
 
 def configure_connection(path):
-    path=path or (ROOT/'.env' if (ROOT/'.env').exists() else Path('C:/course-support-agent-reviewed/.env'))
+    path=path or (ROOT/'.env')
     if path.is_file():
         configure(path)
     else:
@@ -169,7 +169,7 @@ def main():
     if args.mode=='check':
         return command(sys.executable,'-m','unittest','ops.test_dual','-v')
     if args.mode=='live':
-        env=args.env_file or (ROOT/'.env' if (ROOT/'.env').is_file() else Path('C:/course-support-agent-reviewed/.env'))
+        env=args.env_file or (ROOT/'.env')
         command(sys.executable,'start.py','live','--env-file',env)
     configure_connection(args.env_file)
     if args.mode=='deploy':
@@ -190,6 +190,7 @@ def main():
     dest.mkdir(parents=True)
     for name in PROFILES:
         shutil.copyfile(folder/(name+'.json'),dest/(name+'.json'))
+        write(dest/(name+'-check.json'),dict(gates[name],offline_only=False))
     campaign_report(dest,list(data.values()),True)
     write(target/'import.json',dict(measured_at={k:v['created_at'] for k,v in data.items()},
         import_python=platform.python_version(),integration_commit=commit,
