@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from app.config import ROOT
-from app.rag import Corpus as Original
+from .original import Corpus as Original
 from .retrieval import Corpus, SECTIONS
 
 
@@ -22,7 +22,7 @@ def evaluate():
                 source_ok &= r["data"].get("citations") == [case["topic"]]
             else:
                 source_ok &= not r["data"].get("citations")
-            text = r["answer"].translate({0x2013:"-", 0x2014:"-", 0xab:None, 0xbb:None})
+            text = r["answer"]
             row[name] = dict(source_ok=source_ok, answer=text,
                              passed=source_ok and ("answer" not in case or text == case["answer"]))
         rows.append(row)

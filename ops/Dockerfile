@@ -9,6 +9,7 @@ COPY profiles profiles
 COPY prompts prompts
 COPY shop shop
 COPY tests tests
+COPY document_search document_search
 COPY dags dags
 COPY pipeline pipeline
 COPY ops ops

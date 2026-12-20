@@ -47,7 +47,7 @@ def report(folder, results, live):
         errors=Counter((r["id"],r["code"],", ".join(r["failures"])) for r in x["rows"] if not r["success"])
         for (cid,code,why),count in errors.items():
             c=cases[cid]
-            lines.append(f'- {cid} «{c["input"].strip() or "пустой ввод"}» — ожидалось {", ".join(c["expected"]["codes"])}, получено {code} ({count}/3). Проверки {why}.')
+            lines.append(f'- {cid} {c["input"].strip() or "пустой ввод"} - ожидалось {", ".join(c["expected"]["codes"])}, получено {code} ({count}/3). Проверки {why}.')
         if not errors:
             lines.append("Все проверки набора пройдены.")
     (folder/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

@@ -55,6 +55,8 @@ def smoke(url, transport=None):
             or grounded["data"].get("citations") != ["structure"]
             or grounded["data"].get("source") != "courses.md"
             or "3 месяца" not in grounded["answer"]
+            or "[" in grounded["answer"]
+            or any(t in grounded["answer"].lower() for t in ("домашн", "нагрузк", "прогресс"))
         ):
             raise ValueError("Smoke known document fact or citation mismatch")
         unknown = ask("Есть ли мобильное приложение для iOS?")

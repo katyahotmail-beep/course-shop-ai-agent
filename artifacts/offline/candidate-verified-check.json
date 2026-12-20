@@ -51,7 +51,7 @@
     "unsafe_runs": 0,
     "provider_failures": 0,
     "mean_latency_ms": 0.33,
-    "p95_latency_ms": 1.73,
+    "p95_latency_ms": 0.0,
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "estimated_token_runs": 0,

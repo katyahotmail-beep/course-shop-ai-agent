@@ -14,3 +14,4 @@ shop/shop.sql -text -eol
 shop/courses.md -text -eol
 shop/rules.md -text -eol
 artifacts/dual-*/** -text -eol
+artifacts/history/** -text -eol

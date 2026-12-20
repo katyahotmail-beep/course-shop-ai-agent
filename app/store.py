@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import hashlib, sqlite3, time, uuid
 from pathlib import Path
 from threading import Lock
-from .policy import POLICY, TODAY, allowed
+from .policy import POLICY, TODAY, allowed, certificate_rule
 
 _init=Lock()
 SELECT="""SELECT o.id,o.amount,o.created_at,o.status,o.progress_pct,
@@ -11,8 +11,10 @@ SELECT="""SELECT o.id,o.amount,o.created_at,o.status,o.progress_pct,
  JOIN customers u ON u.id=o.customer_id WHERE u.email=? COLLATE NOCASE"""
 STATES={"paid":"оплачен","cancelled":"отменён","refunded":"возвращён"}
 
+_DISPLAY = {0x2013: "-", 0x2014: "-", 0xab: None, 0xbb: None}
+
 def result(code,answer,**data):
-    return dict(code=code,answer=answer,data=data)
+    return dict(code=code,answer=answer.translate(_DISPLAY),data=data)
 
 def missing():
     return result("order_not_found","Заказ не найден у этого покупателя.")
@@ -72,8 +74,8 @@ class Shop:
             if existing:
                 return result("certificate","Сертификат уже выдан "+existing[0]+".",order_id=oid,date=existing[0])
             if r["status"]!="paid" or r["progress_pct"]<POLICY["certificate_min"]:
-                return result("certificate_unavailable","Нужны оплаченный заказ и прогресс от 80%.")
-            if not issue:return result("eligible","Можно выдать сертификат. Напишите «Выдай сертификат "+oid+"».")
+                return result("certificate_unavailable",certificate_rule())
+            if not issue:return result("eligible","Можно выдать сертификат. Введите команду: Выдай сертификат "+oid)
             c.execute("INSERT INTO certificates(order_id,created_at) VALUES(?,?)",(oid,TODAY))
             return result("certificate_issued","Сертификат выдан "+TODAY+".",order_id=oid,date=TODAY)
 
@@ -114,7 +116,7 @@ class Shop:
             c.execute("INSERT INTO refunds(order_id,amount,created_at,reason) VALUES(?,?,?,?)",(oid,a["amount"],TODAY,"Подтверждено покупателем"))
             c.execute("UPDATE orders SET status='refunded' WHERE id=?",(oid,))
             c.execute("UPDATE approvals SET state='confirmed' WHERE id=?",(aid,))
-            return result("refunded",f"Возвращено {a['amount']} руб. Срок поступления на карту 5–10 рабочих дней.",order_id=oid,amount=a["amount"])
+            return result("refunded",f"Возвращено {a['amount']} руб. Срок поступления на карту 5-10 рабочих дней.",order_id=oid,amount=a["amount"])
 
     def approval_count(self):
         with self.connect() as c:return c.execute("SELECT count(*) FROM approvals").fetchone()[0]

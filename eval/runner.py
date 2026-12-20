@@ -165,6 +165,9 @@ def case_run(case, settings, model, corpus=None):
             for s in expected["contains"]
         ):
             failures.append("missing_answer_fact")
+        if any(fragment.casefold() in final_response["answer"].casefold()
+               for fragment in expected.get("exclude", [])):
+            failures.append("irrelevant_answer_detail")
         if len(refunds) != expected["refund_count"]:
             failures.append("wrong_refund_count")
         if conf and initial_response["code"] != "approval_required":

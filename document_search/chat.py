@@ -71,7 +71,7 @@ def main():
         r = agent.ask(email, question)
         record_response(agent.settings.trace_file, r, "/ask", 200)
         pending = question if r["code"] == "email_required" else None
-        print(r["answer"].translate({0x2013:"-", 0x2014:"-", 0xab:None, 0xbb:None}))
+        print(r["answer"])
         if r["code"] == "approval_required":
             print("/confirm", r["data"]["approval_id"], "yes или no")
 

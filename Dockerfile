@@ -12,6 +12,7 @@ COPY eval eval
 COPY pipeline pipeline
 COPY dags dags
 COPY tests tests
+COPY document_search document_search
 COPY requirements-ops.txt Dockerfile ./
 RUN mkdir -p runtime && chown -R shop:shop runtime
 USER shop
