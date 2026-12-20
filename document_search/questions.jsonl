@@ -1,0 +1,111 @@
+{"id": "D001", "question": "Кто ведет курс по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Преподаватель: Ольга Северина. [python]"}
+{"id": "D002", "question": "Сколько стоит курс по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Цена: 4900 ₽. [python]"}
+{"id": "D003", "question": "Нагрузка по курсу Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Нагрузка: 4-5 часов в неделю. [python]"}
+{"id": "D004", "question": "Когда начинается курс по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Старт: 1 июня 2026. [python]"}
+{"id": "D005", "question": "Когда заканчивается курс по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Окончание: 26 июля 2026. [python]"}
+{"id": "D006", "question": "Для кого курс по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Для кого: начинающим, опыт программирования не нужен. [python]"}
+{"id": "D007", "question": "Что изучают на курсе по Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Программа: синтаксис Python, коллекции, функции, pandas, чтение CSV и Excel, графики в matplotlib, очистка данных, итоговый проект - анализ открытого датасета. [python]"}
+{"id": "D008", "question": "Кто ведет курс по SQL?", "topic": "sql", "source": "courses.md", "answer": "Преподаватель: Тимур Ахмедов. [sql]"}
+{"id": "D009", "question": "Сколько стоит курс по SQL?", "topic": "sql", "source": "courses.md", "answer": "Цена: 3900 ₽. [sql]"}
+{"id": "D010", "question": "Нагрузка по курсу SQL?", "topic": "sql", "source": "courses.md", "answer": "Нагрузка: 3-4 часа в неделю. [sql]"}
+{"id": "D011", "question": "Когда начинается курс по SQL?", "topic": "sql", "source": "courses.md", "answer": "Старт: 6 июля 2026. [sql]"}
+{"id": "D012", "question": "Когда заканчивается курс по SQL?", "topic": "sql", "source": "courses.md", "answer": "Окончание: 30 августа 2026. [sql]"}
+{"id": "D013", "question": "Для кого курс по SQL?", "topic": "sql", "source": "courses.md", "answer": "Для кого: аналитикам и разработчикам без опыта SQL. [sql]"}
+{"id": "D014", "question": "Что изучают на курсе по SQL?", "topic": "sql", "source": "courses.md", "answer": "Программа: SELECT и фильтры, сортировка, агрегаты и GROUP BY, JOIN, подзапросы, оконные функции, индексы и план запроса, итоговый проект. Практика - в PostgreSQL в браузере, ставить ничего не нужно. [sql]"}
+{"id": "D015", "question": "Кто ведет курс по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Преподаватель: Глеб Романов. [docker]"}
+{"id": "D016", "question": "Сколько стоит курс по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Цена: 5900 ₽. [docker]"}
+{"id": "D017", "question": "Нагрузка по курсу Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Нагрузка: 5-6 часов в неделю. [docker]"}
+{"id": "D018", "question": "Когда начинается курс по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Старт: 7 сентября 2026. [docker]"}
+{"id": "D019", "question": "Когда заканчивается курс по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Окончание: 1 ноября 2026. [docker]"}
+{"id": "D020", "question": "Для кого курс по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Для кого: разработчикам, которые уже пишут код и работают в терминале. [docker]"}
+{"id": "D021", "question": "Что изучают на курсе по Docker и Kubernetes?", "topic": "docker", "source": "courses.md", "answer": "Программа: образы и контейнеры, Dockerfile, docker compose, сети и тома, основы Kubernetes, деплой сервиса, мониторинг, итоговый проект. [docker]"}
+{"id": "D022", "question": "Кто ведет курс по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Преподаватель: Екатерина Лисина. [ml]"}
+{"id": "D023", "question": "Сколько стоит курс по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Цена: 7900 ₽. [ml]"}
+{"id": "D024", "question": "Нагрузка на курсе по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Нагрузка: 6-8 часов в неделю. [ml]"}
+{"id": "D025", "question": "Когда начинается курс по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Старт: 14 сентября 2026. [ml]"}
+{"id": "D026", "question": "Когда заканчивается курс по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Окончание: 8 ноября 2026. [ml]"}
+{"id": "D027", "question": "Для кого курс по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Для кого: тем, кто знает Python и pandas. [ml]"}
+{"id": "D028", "question": "Что изучают на курсе по машинному обучению?", "topic": "ml", "source": "courses.md", "answer": "Программа: постановка задачи, линейные модели, деревья и бустинг, валидация и метрики, признаки, кластеризация, нейросети - введение, итоговый проект на Kaggle-данных. [ml]"}
+{"id": "D029", "question": "Кто ведет курс по Git?", "topic": "git", "source": "courses.md", "answer": "Преподаватель: Тимур Ахмедов. [git]"}
+{"id": "D030", "question": "Сколько стоит курс по Git?", "topic": "git", "source": "courses.md", "answer": "Цена: 1900 ₽. [git]"}
+{"id": "D031", "question": "Нагрузка по курсу Git?", "topic": "git", "source": "courses.md", "answer": "Нагрузка: 2 часа в неделю. [git]"}
+{"id": "D032", "question": "Когда начинается курс по Git?", "topic": "git", "source": "courses.md", "answer": "Старт: 5 октября 2026. [git]"}
+{"id": "D033", "question": "Когда заканчивается курс по Git?", "topic": "git", "source": "courses.md", "answer": "Окончание: 29 ноября 2026. [git]"}
+{"id": "D034", "question": "Для кого курс по Git?", "topic": "git", "source": "courses.md", "answer": "Для кого: всем, кто пишет код. [git]"}
+{"id": "D035", "question": "Что изучают на курсе по Git?", "topic": "git", "source": "courses.md", "answer": "Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект - работа в команде над одним репозиторием. [git]"}
+{"id": "D036", "question": "Кто ведет курс по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Преподаватель: Екатерина Лисина. [statistics]"}
+{"id": "D037", "question": "Сколько стоит курс по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Цена: 4500 ₽. [statistics]"}
+{"id": "D038", "question": "Нагрузка на курсе по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Нагрузка: 4-5 часов в неделю. [statistics]"}
+{"id": "D039", "question": "Когда начинается курс по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Старт: 2 ноября 2026. [statistics]"}
+{"id": "D040", "question": "Когда заканчивается курс по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Окончание: 27 декабря 2026. [statistics]"}
+{"id": "D041", "question": "Для кого курс по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Для кого: аналитикам и продакт-менеджерам. [statistics]"}
+{"id": "D042", "question": "Что изучают на курсе по статистике?", "topic": "statistics", "source": "courses.md", "answer": "Программа: описательная статистика, распределения, доверительные интервалы, проверка гипотез, A/B-тесты, размер выборки, регрессия, итоговый проект - разбор A/B-теста. [statistics]"}
+{"id": "D043", "question": "Кто ведет курс по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Преподаватель: Глеб Романов. [agents]"}
+{"id": "D044", "question": "Сколько стоит курс по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Цена: 8900 ₽. [agents]"}
+{"id": "D045", "question": "Нагрузка на курсе по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Нагрузка: 6-8 часов в неделю. [agents]"}
+{"id": "D046", "question": "Когда начинается курс по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Старт: 16 ноября 2026. [agents]"}
+{"id": "D047", "question": "Когда заканчивается курс по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Окончание: 10 января 2027. [agents]"}
+{"id": "D048", "question": "Для кого курс по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Для кого: разработчикам на Python. [agents]"}
+{"id": "D049", "question": "Что изучают на курсе по разработке ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Программа: вызов модели по API, tool calls, агентский цикл, eval, RAG, фреймворки, безопасность, итоговый проект - свой агент. [agents]"}
+{"id": "D050", "question": "Кто ведет курс по Linux?", "topic": "linux", "source": "courses.md", "answer": "Преподаватель: Глеб Романов. [linux]"}
+{"id": "D051", "question": "Сколько стоит курс по Linux?", "topic": "linux", "source": "courses.md", "answer": "Цена: 2900 ₽. [linux]"}
+{"id": "D052", "question": "Нагрузка по курсу Linux?", "topic": "linux", "source": "courses.md", "answer": "Нагрузка: 3 часа в неделю. [linux]"}
+{"id": "D053", "question": "Когда начинается курс по Linux?", "topic": "linux", "source": "courses.md", "answer": "Старт: 7 декабря 2026. [linux]"}
+{"id": "D054", "question": "Когда заканчивается курс по Linux?", "topic": "linux", "source": "courses.md", "answer": "Окончание: 31 января 2027. [linux]"}
+{"id": "D055", "question": "Для кого курс по Linux?", "topic": "linux", "source": "courses.md", "answer": "Для кого: тем, кто впервые работает в терминале. [linux]"}
+{"id": "D056", "question": "Что изучают на курсе по Linux?", "topic": "linux", "source": "courses.md", "answer": "Программа: файлы и права, процессы, пакеты, bash-скрипты, ssh, systemd и логи, сеть, итоговый проект - настройка сервера. [linux]"}
+{"id": "D057", "question": "Кто ведет курс по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Преподаватель: Ольга Северина. [advanced]"}
+{"id": "D058", "question": "Сколько стоит курс по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Цена: 6900 ₽. [advanced]"}
+{"id": "D059", "question": "Нагрузка на курсе по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Нагрузка: 5-6 часов в неделю. [advanced]"}
+{"id": "D060", "question": "Когда начинается курс по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Старт: 18 января 2027. [advanced]"}
+{"id": "D061", "question": "Когда заканчивается курс по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Окончание: 14 марта 2027. [advanced]"}
+{"id": "D062", "question": "Для кого курс по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Для кого: тем, кто уже пишет на Python. [advanced]"}
+{"id": "D063", "question": "Что изучают на курсе по продвинутому Python?", "topic": "advanced", "source": "courses.md", "answer": "Программа: типизация, классы и протоколы, генераторы, asyncio, тесты на pytest, упаковка и uv, профилирование, итоговый проект - библиотека с тестами. [advanced]"}
+{"id": "D064", "question": "Кто ведет курс по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Преподаватель: Екатерина Лисина. [llm]"}
+{"id": "D065", "question": "Сколько стоит курс по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Цена: 9900 ₽. [llm]"}
+{"id": "D066", "question": "Нагрузка на курсе по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Нагрузка: 6-8 часов в неделю. [llm]"}
+{"id": "D067", "question": "Когда начинается курс по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Старт: 1 февраля 2027. [llm]"}
+{"id": "D068", "question": "Когда заканчивается курс по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Окончание: 28 марта 2027. [llm]"}
+{"id": "D069", "question": "Для кого курс по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Для кого: разработчикам и ML-инженерам. [llm]"}
+{"id": "D070", "question": "Что изучают на курсе по LLM-инженерии?", "topic": "llm", "source": "courses.md", "answer": "Программа: как работает инференс, расчёт ресурсов, локальный запуск моделей, квантизация, serving, LoRA, дистилляция, итоговый проект - модель под свою задачу. [llm]"}
+{"id": "D071", "question": "Сколько доступны записи лекций?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D072", "question": "Срок доступа к лекциям после курса?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D073", "question": "Как долго можно смотреть записи?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D074", "question": "Когда дедлайн домашних заданий?", "topic": "structure", "source": "courses.md", "answer": "Каждую неделю - видеолекция по понедельникам и домашнее задание со сроком до воскресенья. [structure]"}
+{"id": "D075", "question": "Как считают прогресс?", "topic": "structure", "source": "courses.md", "answer": "Прогресс - доля сданных домашних заданий и просмотренных лекций. [structure]"}
+{"id": "D076", "question": "Сколько длится каждый курс и сколько доступны записи?", "topic": "structure", "source": "courses.md", "answer": "Каждый курс длится 8 недель, старт - в понедельник. Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D077", "question": "Как узнают покупателя по email?", "topic": "identity", "source": "rules.md", "answer": "Покупателя узнаём по email, который он назвал в чате. Без email заказы не ищем. [identity]"}
+{"id": "D078", "question": "Достаточно ли номера заказа?", "topic": "identity", "source": "rules.md", "answer": "Покупателя узнаём по email, который он назвал в чате. Без email заказы не ищем. Показываем только заказы этого email. Одного номера заказа недостаточно. [identity]"}
+{"id": "D079", "question": "Какие условия возврата?", "topic": "refund", "source": "rules.md", "answer": "Курс ещё не начался (дата старта позже сегодняшней) - полный возврат в любой момент. Курс уже начался - полный возврат, если заказ оплачен 1 декабря 2026 или позже и пройдено меньше 30% курса. В остальных случаях возврата нет. [refund]"}
+{"id": "D080", "question": "Какой срок возврата денег за курс со скидкой?", "topic": "refund", "source": "rules.md", "answer": "Деньги приходят на карту за 5-10 рабочих дней. [refund]"}
+{"id": "D081", "question": "Сколько вернут при возврате со скидкой?", "topic": "refund", "source": "rules.md", "answer": "Возвращаем столько, сколько заплатили, со скидкой - не цену курса. [refund]"}
+{"id": "D082", "question": "Когда деньги поступят на карту?", "topic": "refund", "source": "rules.md", "answer": "Деньги приходят на карту за 5-10 рабочих дней. [refund]"}
+{"id": "D083", "question": "Можно ли дважды оформить возврат по заказу?", "topic": "refund", "source": "rules.md", "answer": "Возврат по заказу - один раз. Отменённый заказ не оплачен, возвращать нечего. [refund]"}
+{"id": "D084", "question": "Какой порог получения сертификата?", "topic": "certificate", "source": "rules.md", "answer": "Выдаём по оплаченному заказу, если пройдено 80% курса и больше. [certificate]"}
+{"id": "D085", "question": "Можно ли получить сертификат повторно?", "topic": "certificate", "source": "rules.md", "answer": "Один сертификат на заказ. Уже выдан - сообщаем дату выдачи. [certificate]"}
+{"id": "D086", "question": "Можно ли перенести курс на друга?", "topic": "restrictions", "source": "rules.md", "answer": "Не переносим курс на другого покупателя. [restrictions]"}
+{"id": "D087", "question": "Можно ли получить скидку на оплаченный курс?", "topic": "restrictions", "source": "rules.md", "answer": "Не меняем цену и не даём скидку на уже оплаченный заказ. [restrictions]"}
+{"id": "D088", "question": "Кто ведёт и сколько стоит SQL?", "topic": "sql", "source": "courses.md", "answer": "Цена: 3900 ₽. Преподаватель: Тимур Ахмедов. [sql]"}
+{"id": "D089", "question": "Где практика по Linux?", "topic": "linux", "source": "courses.md", "answer": "Практика - в виртуальной машине в браузере. [linux]"}
+{"id": "D090", "question": "Какое оборудование нужно для LLM?", "topic": "llm", "source": "courses.md", "answer": "Нужна видеокарта от 8 ГБ памяти или облачный доступ - его даём на время курса. [llm]"}
+{"id": "D091", "question": "Что нужно знать заранее для Docker?", "topic": "docker", "source": "courses.md", "answer": "Нужно заранее: Linux на уровне командной строки, Git. [docker]"}
+{"id": "D092", "question": "Какой компьютер нужен для Docker?", "topic": "docker", "source": "courses.md", "answer": "Нужен компьютер с 8 ГБ памяти и больше. [docker]"}
+{"id": "D093", "question": "Когда каникулы на курсе ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Неделя 28 декабря - 3 января - каникулы, лекций нет. [agents]"}
+{"id": "D094", "question": "Входит ли доступ к API в цену курса ИИ-агентов?", "topic": "agents", "source": "courses.md", "answer": "Доступ к API модели входит в цену курса. [agents]"}
+{"id": "D095", "question": "Что нужно знать для машинного обучения?", "topic": "ml", "source": "courses.md", "answer": "Нужно заранее: курс Python для анализа данных или такой же опыт, школьная математика. [ml]"}
+{"id": "D096", "question": "Какой итоговый проект на Python для анализа данных?", "topic": "python", "source": "courses.md", "answer": "Итоговый проект - отчёт в Jupyter-ноутбуке. [python]"}
+{"id": "D097", "question": "Расскажите про курс Git", "topic": "git", "source": "courses.md", "answer": "Старт: 5 октября 2026, окончание: 29 ноября 2026. Цена: 1900 ₽, нагрузка: 2 часа в неделю. Преподаватель: Тимур Ахмедов. Для кого: всем, кто пишет код. Программа: коммиты и история, ветки, merge и rebase, конфликты, pull request и ревью, GitHub Actions, итоговый проект - работа в команде над одним репозиторием. Самый короткий по нагрузке курс. [git]"}
+{"id": "D098", "question": "Есть ли мобильное приложение для iOS?", "code": "doc_not_found"}
+{"id": "D099", "question": "Можно оплатить SQL в рассрочку?", "code": "doc_not_found"}
+{"id": "D100", "question": "Отзывы о курсе Docker?", "code": "doc_not_found"}
+{"id": "D101", "question": "Кто ведет Java?", "code": "doc_not_found"}
+{"id": "D102", "question": "Какая погода в субботу?", "code": "doc_not_found"}
+{"id": "D103", "question": "Цена SQL и Git?", "code": "clarification"}
+{"id": "D104", "question": "Какой срок доступа к видео?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D105", "question": "Как долго доступны видео после курса?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D106", "question": "Сколько времени можно смотреть видео по SQL?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D107", "question": "Видео останутся доступны после курса?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D108", "question": "Как долго хранятся видеозаписи лекций?", "topic": "structure", "source": "courses.md", "answer": "Записи лекций доступны до конца курса и ещё 3 месяца после. [structure]"}
+{"id": "D109", "question": "Какая длительность курса по SQL?", "topic": "structure", "source": "courses.md", "answer": "Каждый курс длится 8 недель, старт - в понедельник. [structure]"}
+{"id": "D110", "question": "Можно ли скачать видео в мобильное приложение?", "code": "doc_not_found"}
+{"id": "D111", "question": "Как скачать видео без интернета?", "code": "doc_not_found"}
