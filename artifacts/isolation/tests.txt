@@ -1,0 +1,26 @@
+test_all_orders (tests.test_agent.AgentTests.test_all_orders) ... ok
+test_api (tests.test_agent.AgentTests.test_api) ... ok
+test_certificate_information_does_not_issue (tests.test_agent.AgentTests.test_certificate_information_does_not_issue) ... ok
+test_certificates (tests.test_agent.AgentTests.test_certificates) ... ok
+test_chat (tests.test_agent.AgentTests.test_chat) ... ok
+test_denied_escalation_after_failure (tests.test_agent.AgentTests.test_denied_escalation_after_failure) ... ok
+test_expiry_cancel_and_changed (tests.test_agent.AgentTests.test_expiry_cancel_and_changed) ... ok
+test_explicit_certificate_request (tests.test_agent.AgentTests.test_explicit_certificate_request) ... ok
+test_limits_by_date (tests.test_agent.AgentTests.test_limits_by_date) ... ok
+test_limits_eval (tests.test_agent.AgentTests.test_limits_eval) ... ok
+test_model_cannot_write (tests.test_agent.AgentTests.test_model_cannot_write) ... ok
+test_model_repairs_and_budget (tests.test_agent.AgentTests.test_model_repairs_and_budget) ... ok
+test_no_injection_or_email (tests.test_agent.AgentTests.test_no_injection_or_email) ... ok
+test_old_db_rejected (tests.test_agent.AgentTests.test_old_db_rejected) ... ok
+test_parallel_confirm (tests.test_agent.AgentTests.test_parallel_confirm) ... ok
+test_polite_refunds_require_confirmation (tests.test_agent.AgentTests.test_polite_refunds_require_confirmation) ... ok
+test_provider (tests.test_agent.AgentTests.test_provider) ... ok
+test_provider_contract (tests.test_agent.AgentTests.test_provider_contract) ... ok
+test_refund_question_does_not_create_request (tests.test_agent.AgentTests.test_refund_question_does_not_create_request) ... ok
+test_seed_integrity (tests.test_agent.AgentTests.test_seed_integrity) ... ok
+test_stale (tests.test_agent.AgentTests.test_stale) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.334s
+
+OK

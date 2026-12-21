@@ -1,0 +1,18 @@
+{
+  "image": "course-dual-api:30cd4f988ba2",
+  "commit": "30cd4f988ba20ab332870dc3cad47dd233e0ef34",
+  "flags": [
+    "--read-only",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--tmpfs",
+    "/tmp",
+    "--tmpfs",
+    "/app/runtime:uid=10001,gid=10001,mode=0700"
+  ],
+  "image_id": "sha256:9e5eec44bf410ac986ca292f9c1dacd65bdf3cda45a1c8613422ea2946e7ed35"
+}

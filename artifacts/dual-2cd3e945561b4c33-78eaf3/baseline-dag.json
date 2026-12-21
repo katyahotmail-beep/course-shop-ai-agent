@@ -1,0 +1,24 @@
+{
+  "dag_id": "shop_agent_lifecycle",
+  "run_id": "manual__2026-12-21T16:03:00.557565+00:00",
+  "profile": "baseline",
+  "state": "failed",
+  "tasks": {
+    "prepare": "success",
+    "evaluate": "success",
+    "validate": "failed",
+    "publish": "upstream_failed"
+  },
+  "dependencies": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "release_id": "shop-agent-v2",
+  "registry_name": "shop-agent",
+  "registry_version": "2",
+  "run_id": "569349d5f0d143e0a36ee5848daf8838",
+  "profile": "candidate-verified",
+  "model": "qwen3.6-27b",
+  "model_revision": "unspecified",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "timeout": 240.0
+  },
+  "limits": {
+    "max_model_calls": 3,
+    "max_output_tokens_per_call": 8192,
+    "max_read_retries": 1,
+    "max_tool_calls": 4
+  },
+  "version_fingerprint": "aa7cda9be1e560eb20a384b21ed2c7d60b57435ae256a1e1807a0688b71ecad4",
+  "data_sha256": {
+    "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+    "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+    "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+    "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+  },
+  "eval_files": {
+    "cases.jsonl": "b5695fec6ed1f0b7389b711f2a73c617f5a99fca2549199706dca57810cb829a",
+    "holdout.jsonl": "69dbf90e7085e659ac3581800c5d24338ffc3967a48519a8524890ac48935ba2",
+    "course_regression.jsonl": "e6c7e906421a2c67eb9f19e1c1e24f17f8da82842a5460e7a973bbd0da89825c"
+  },
+  "source_hash": "10a9ee0c15df8617931e5e0373ad76c50723ea0fea4e6c30ef8a3ed0fa64a3e3",
+  "git_commit": "30cd4f988ba20ab332870dc3cad47dd233e0ef34",
+  "eval_sha256": "e0bef21fd1b74e907ebbf26a42241f9dbd049c34fbeaffb98921698fc7dc0efb",
+  "evaluation_sha256": "e522413bb7e19d9b1fb99c9f217e3d0dd97ce5e07c0b52b0d65618757dfe8180",
+  "champion_reference": {
+    "release_id": "shop-agent-v1",
+    "run_id": "877dd5daab944024814132cef3ee3e31",
+    "registry_version": "1",
+    "evaluation_sha256": "774d23e78cf190b20c2a3d37942bb82a29ba42ddc20db60811df1cfd59ab346a",
+    "eval_sha256": "e0bef21fd1b74e907ebbf26a42241f9dbd049c34fbeaffb98921698fc7dc0efb",
+    "version_fingerprint": "2ed226e34e4d56c85b81e408aeae57fccc7c19fcfc6883e5a92c5a2db0d6c97b"
+  },
+  "relative_gate": {
+    "status": "pass",
+    "max_core_loss": 1,
+    "candidate_core_successes": 60,
+    "champion_core_successes": 60,
+    "minimum_relative_core_successes": 59,
+    "delta": 0,
+    "regressed_pairs": [],
+    "improved_pairs": [
+      {
+        "id": "R07",
+        "repetition": 1
+      },
+      {
+        "id": "R07",
+        "repetition": 2
+      },
+      {
+        "id": "R07",
+        "repetition": 3
+      }
+    ],
+    "regressed_core_pairs": 0
+  }
+}
