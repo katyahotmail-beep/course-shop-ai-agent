@@ -46,21 +46,23 @@ def forbidden(text):
 
 
 def write_intent(text):
-    normalized_text = text.lower()
-    if re.search(
-        r"\bне\b|\?|можно|услов|провер|возмож|как |хочу узнать|сколько|если|когда|правил",
-        normalized_text,
+    # Проверяем просьбу целиком, чтобы не принять упоминание действия за команду.
+    request = re.sub(r"\bпожалуйста\b", " ", text.lower())
+    request = " ".join(request.replace(",", " ").split()).rstrip(".!").strip()
+    order = r"(?: (?:по |за |для )?(?:заказ(?:у|а)? )?№?\s*[aа]-\d{3})?"
+
+    if re.fullmatch(
+        r"(?:выдай(?:те)?|оформи(?:те)?|создай(?:те)?|сформируй(?:те)?|"
+        r"прошу выдать|хочу получить) (?:мне )?сертификат" + order,
+        request,
     ):
-        return None
-    actions = []
-    if re.search(
-        r"\b(?:верните|верни|оформи(?:те|ть)? возврат|прошу вернуть|хочу вернуть|хочу возврат|сделай возврат)\b",
-        normalized_text,
+        return "issue_certificate"
+
+    if re.fullmatch(
+        r"(?:(?:верни(?:те)?|прошу вернуть|хочу вернуть)(?: мне)?(?: деньги| средства)?"
+        r"|(?:оформи(?:те)?|сделай(?:те)?|хочу|прошу оформить) (?:мне )?возврат)(?: за мой заказ)?"
+        + order,
+        request.removesuffix("?").strip(),
     ):
-        actions.append("request_refund")
-    if "сертификат" in normalized_text and re.search(
-        r"\b(?:выдай|выдайте|выдать|оформи|получи|хочу получить|создай|сформируй)\b",
-        normalized_text,
-    ):
-        actions.append("issue_certificate")
-    return actions[0] if len(actions) == 1 else None
+        return "request_refund"
+    return None

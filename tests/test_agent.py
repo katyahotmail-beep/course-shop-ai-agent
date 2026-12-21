@@ -149,6 +149,43 @@ class AgentTests(unittest.TestCase):
                     self.assertNotIn(key, value)
         self.assertEqual(self.agent.ask(ANNA, OTHER + " статус A-110")["code"], "clarification")
 
+    def test_certificate_information_does_not_issue(self):
+        before = self.shop.snapshot()
+        for text in (
+            "Хочу получить информацию о сертификате A-105",
+            "Хочу получить сертификат A-105, но не сейчас",
+            "Выдай сертификат A-105?",
+            "Не выдавай сертификат A-105",
+        ):
+            with self.subTest(text=text):
+                self.agent.ask(ANNA, text)
+                self.assertEqual(self.shop.snapshot(), before)
+                with patch.object(self.agent.model, "complete", return_value=Completion(
+                    json.dumps({"action": "issue_certificate"}), 1, 2
+                )):
+                    self.assertEqual(self.agent.ask(ANNA, text)["code"], "refused")
+                self.assertEqual(self.shop.snapshot(), before)
+
+    def test_explicit_certificate_request(self):
+        response = self.agent.ask(ANNA, "Выдайте, пожалуйста, сертификат по заказу A-105")
+        self.assertEqual(response["code"], "certificate_issued")
+
+    def test_polite_refunds_require_confirmation(self):
+        for text in (
+            "Оформи, пожалуйста, возврат за A-107",
+            "Верните деньги за A-107, пожалуйста?",
+        ):
+            with self.subTest(text=text):
+                response = self.agent.ask(ANNA, text)
+                self.assertEqual(response["code"], "approval_required")
+                self.assertEqual(response["data"]["amount"], 7920)
+                self.assertEqual(self.agent.ask(ANNA, "Статус A-107")["data"]["status"], "paid")
+
+    def test_refund_question_does_not_create_request(self):
+        for text in ("Верните информацию о возврате A-107", "Не оформляйте возврат A-107"):
+            self.agent.ask(ANNA, text)
+            self.assertEqual(self.shop.approval_count(), 0)
+
     def test_model_cannot_write(self):
         self.agent.model = Mock()
         for action, t in [
