@@ -1,5 +1,3 @@
-"""Choose a fresh DAG run directory or safely reuse evidence inside runtime/."""
-
 from pathlib import Path
 import hashlib
 
@@ -10,9 +8,7 @@ def resolve_run_directory(
     project_root = project_root.resolve()
     runtime_root = (project_root / "runtime").resolve()
     if existing_run_directory is None:
-        directory_identifier = hashlib.sha256(dag_run_identifier.encode()).hexdigest()[
-            :20
-        ]
+        directory_identifier = hashlib.sha256(dag_run_identifier.encode()).hexdigest()[:20]
         return runtime_root / "airflow-runs" / directory_identifier
     if not isinstance(existing_run_directory, str) or not existing_run_directory:
         raise ValueError("existing_run_directory must be a nonempty relative path")

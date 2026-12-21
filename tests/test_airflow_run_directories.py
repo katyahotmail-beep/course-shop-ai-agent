@@ -9,20 +9,14 @@ class RunDirectoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             project_root = Path(temporary_directory)
             first = resolve_run_directory(project_root, "manual-a", None)
-            self.assertEqual(
-                first, resolve_run_directory(project_root, "manual-a", None)
-            )
-            self.assertNotEqual(
-                first, resolve_run_directory(project_root, "manual-b", None)
-            )
+            self.assertEqual(first, resolve_run_directory(project_root, "manual-a", None))
+            self.assertNotEqual(first, resolve_run_directory(project_root, "manual-b", None))
             self.assertTrue(first.is_relative_to(project_root / "runtime"))
 
     def test_reuse_requires_existing_evidence_and_runtime_scope(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             project_root = Path(temporary_directory)
-            existing_run = (
-                project_root / "runtime" / "course-experiments" / "candidate-verified"
-            )
+            existing_run = project_root / "runtime" / "course-experiments" / "candidate-verified"
             existing_run.mkdir(parents=True)
             relative_path = str(existing_run.relative_to(project_root))
             with self.assertRaises(ValueError):

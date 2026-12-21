@@ -1,1 +1,1 @@
-{"id":"candidate","prompt":"candidate.txt","rag":true,"hitl":true,"strict":true,"max_steps":3,"max_retries":2,"retriever":"lexical"}
+{"id":"candidate","prompt":"candidate.txt","rag":true,"hitl":true,"max_steps":3,"max_retries":2,"retriever":"lexical"}

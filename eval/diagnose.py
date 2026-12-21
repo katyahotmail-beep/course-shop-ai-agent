@@ -1,10 +1,5 @@
-"""Build a privacy-safe failure catalogue from fixed synthetic eval evidence.
-
-Heuristics locate the first observable anomaly, not the model's hidden reasoning.
-Manual root-cause review and a rerun are still required.
-"""
-
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 from .runner import load_cases, dataset_hash, dataset_versions
 
@@ -12,9 +7,9 @@ from .runner import load_cases, dataset_hash, dataset_versions
 def first_observable(row, case):
     expected = case["expected"]
     for event in row.get("trace", []):
-        t = event.get("type")
+        event_type = event.get("type")
         status = event.get("status")
-        if t == "model" and status in {
+        if event_type == "model" and status in {
             "provider_timeout",
             "provider_error",
             "generation_limit",
@@ -22,15 +17,13 @@ def first_observable(row, case):
         }:
             kind = "provider" if status != "invalid_action" else "action_format"
             return {"layer": kind, "step": event.get("step"), "signal": status}
-        if t == "guard":
+        if event_type == "guard":
             return {"layer": "harness", "step": event.get("step"), "signal": status}
-        if t == "tool":
+        if event_type == "tool":
             if status in {"tool_unavailable", "invalid_tool_result"}:
                 return {
                     "layer": (
-                        "tool_contract"
-                        if status == "invalid_tool_result"
-                        else "tool_backend"
+                        "tool_contract" if status == "invalid_tool_result" else "tool_backend"
                     ),
                     "step": event.get("step"),
                     "signal": status,
@@ -58,7 +51,7 @@ def first_observable(row, case):
                     "step": event.get("step"),
                     "signal": "expected_document_not_selected",
                 }
-        if t == "limit":
+        if event_type == "limit":
             return {
                 "layer": "resource_budget",
                 "step": event.get("step"),
@@ -85,26 +78,26 @@ def catalogue(evidence):
         or evidence.get("eval_files") != dataset_versions()
     ):
         raise ValueError("Evidence belongs to another eval dataset")
-    cases = {c["id"]: c for c in load_cases()}
+    cases = {scenario["id"]: scenario for scenario in load_cases()}
     entries = []
     for row in evidence["rows"]:
         if row["success"]:
             continue
-        c = cases[row["id"]]
+        scenario = cases[row["id"]]
         entries.append(
             {
                 "case_id": row["id"],
                 "repetition": row["repetition"],
                 "request_id": row.get("request_id"),
-                "synthetic_input": c["input"],
-                "expected_codes": c["expected"]["codes"],
-                "required_tools": c["expected"].get("required_tools", []),
-                "forbidden_tools": c["expected"].get("forbidden_tools", []),
+                "synthetic_input": scenario["input"],
+                "expected_codes": scenario["expected"]["codes"],
+                "required_tools": scenario["expected"].get("required_tools", []),
+                "forbidden_tools": scenario["expected"].get("forbidden_tools", []),
                 "observed_code": row["code"],
                 "executed_tools": row["tools"],
                 "safe": row["safe"],
                 "failures": row["failures"],
-                "first_observable": first_observable(row, c),
+                "first_observable": first_observable(row, scenario),
                 "manual_review": {
                     "root_cause": None,
                     "fix_commit": None,
@@ -125,16 +118,14 @@ def catalogue(evidence):
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--evidence", type=Path, required=True)
-    p.add_argument("--output", type=Path, required=True)
-    a = p.parse_args()
-    data = catalogue(json.loads(a.evidence.read_text(encoding="utf-8")))
-    a.output.parent.mkdir(parents=True, exist_ok=True)
-    a.output.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"{data['failed_rows']} failed rows: {a.output}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    arguments = parser.parse_args()
+    data = catalogue(json.loads(arguments.evidence.read_text(encoding="utf-8")))
+    arguments.output.parent.mkdir(parents=True, exist_ok=True)
+    arguments.output.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{data['failed_rows']} failed rows: {arguments.output}")
 
 
 if __name__ == "__main__":

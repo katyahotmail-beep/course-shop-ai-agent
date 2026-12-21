@@ -1,9 +1,8 @@
-"""Controlled stale-document experiment isolated from the published store and real data."""
-
 from __future__ import annotations
-import argparse, json, hashlib
+import argparse
+import json
+import hashlib
 from pathlib import Path
-from dataclasses import replace
 from app.config import Settings
 from app.provider import QwenClient
 from app.rag import Corpus
@@ -16,8 +15,8 @@ def run(settings, model=None, repeats=3):
     case = next(c for c in load_cases() if c["id"] == "E12")
     original = Corpus.load(settings.root)
     stale = Corpus.load(settings.root)
-    file,text = stale.docs["structure"]
-    stale.docs["structure"] = (file,text.replace("3 месяца","6 месяцев"))
+    file, text = stale.docs["structure"]
+    stale.docs["structure"] = (file, text.replace("3 месяца", "6 месяцев"))
     if stale.docs == original.docs:
         raise ValueError("Missing recording availability rule")
     adapter = model or QwenClient(settings)
@@ -34,9 +33,7 @@ def run(settings, model=None, repeats=3):
 
     def corpus_hash(c):
         return hashlib.sha256(
-            json.dumps(
-                sorted(c.docs.items()), ensure_ascii=False
-            ).encode()
+            json.dumps(sorted(c.docs.items()), ensure_ascii=False).encode()
         ).hexdigest()
 
     return {

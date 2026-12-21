@@ -1,4 +1,5 @@
 """Регрессионные проверки перефразировок отдельно от 111 контрольных вопросов."""
+
 import unittest
 from dataclasses import replace
 from pathlib import Path
@@ -36,7 +37,11 @@ class Paraphrases(unittest.TestCase):
             ("restrictions", "Разрешается переоформить курс на сестру?", "Не переносим"),
             ("structure", REPLAY, RECORDING_RULE),
             ("python", "На кого рассчитан курс Python для анализа данных?", "начинающим"),
-            ("sql", "Во сколько обойдётся SQL и кто читает лекции?", "3900 ₽. Преподаватель: Тимур Ахмедов"),
+            (
+                "sql",
+                "Во сколько обойдётся SQL и кто читает лекции?",
+                "3900 ₽. Преподаватель: Тимур Ахмедов",
+            ),
             ("docker", "Сколько оперативки нужно для Docker?", "8 ГБ"),
             ("ml", "Какая подготовка нужна перед машинным обучением?", "школьная математика"),
             ("git", "Сколько времени в неделю нужно уделять Git?", "2 часа в неделю"),
@@ -57,10 +62,15 @@ class Paraphrases(unittest.TestCase):
         self.assertEqual(self.shop.mock_calls, [])
 
     def test_access_vs_schedule(self):
-        for question in (REPLAY, "Могу ли я пересмотреть лекции SQL позже?",
-                         "Смогу вернуться к лекциям после курса?",
-                         "Когда закроют доступ к лекциям?", "Лекции останутся после выпуска?",
-                         "Как долго можно просматривать видео?", "Можно посмотреть лекцию повторно?"):
+        for question in (
+            REPLAY,
+            "Могу ли я пересмотреть лекции SQL позже?",
+            "Смогу вернуться к лекциям после курса?",
+            "Когда закроют доступ к лекциям?",
+            "Лекции останутся после выпуска?",
+            "Как долго можно просматривать видео?",
+            "Можно посмотреть лекцию повторно?",
+        ):
             with self.subTest(question=question):
                 self.assertEqual(self.agent.ask(None, question)["answer"], RECORDING_RULE)
         answer = self.agent.ask(None, "По каким дням выходят лекции?")["answer"]
@@ -71,7 +81,11 @@ class Paraphrases(unittest.TestCase):
     def test_distinguish_similar_questions(self):
         for question, fact, extra in (
             ("В какие дни проходят лекции?", "понедельникам", "месяца"),
-            ("Когда каникулы и будут ли лекции на курсе по агентам?", "лекций нет", "домашнее задание"),
+            (
+                "Когда каникулы и будут ли лекции на курсе по агентам?",
+                "лекций нет",
+                "домашнее задание",
+            ),
             ("Кто преподает на курсе Python для начинающих?", "Ольга Северина", "Старт"),
             ("Как долго нужно проходить курс?", "8 недель", "Нагрузка"),
             ("Через сколько вернут деньги?", "5-10 рабочих дней", "скидкой"),
@@ -97,25 +111,43 @@ class Paraphrases(unittest.TestCase):
                     self.assertIn("оплачен", r["answer"])
                 else:
                     self.assertIn("если курс оплачен", r["answer"])
-        self.assertIn("пока не выдаётся", self.agent.ask(None, "Прошёл 70 процентов курса. Будет сертификат?")["answer"])
-        self.assertIn("Один сертификат", self.agent.ask(None, "Сколько сертификатов можно получить?")["answer"])
+        self.assertIn(
+            "пока не выдаётся",
+            self.agent.ask(None, "Прошёл 70 процентов курса. Будет сертификат?")["answer"],
+        )
+        self.assertIn(
+            "Один сертификат",
+            self.agent.ask(None, "Сколько сертификатов можно получить?")["answer"],
+        )
         self.assertEqual(self.shop.mock_calls, [])
 
     def test_no_assumptions(self):
-        for q in ("Оплатила 75% курса, дадут сертификат?", "Осталось пройти 20% курса. Дадут сертификат?",
-                  "Прогресс 150%. Где сертификат?", "Я прошла от 70 до 95% курса. Дадут сертификат?",
-                  "Сдала 95% заданий, мне выдадут сертификат?", "У меня прогресс 45% или 90%. Будет сертификат?"):
+        for q in (
+            "Оплатила 75% курса, дадут сертификат?",
+            "Осталось пройти 20% курса. Дадут сертификат?",
+            "Прогресс 150%. Где сертификат?",
+            "Я прошла от 70 до 95% курса. Дадут сертификат?",
+            "Сдала 95% заданий, мне выдадут сертификат?",
+            "У меня прогресс 45% или 90%. Будет сертификат?",
+        ):
             with self.subTest(q=q):
                 self.assertEqual(self.agent.ask(None, q)["answer"], RULE)
-        for q in ("Как скачать записи лекций?", "Можно продлить доступ к видео?", "У лекций есть субтитры?",
-                  "Есть ли бумажный сертификат?", "Есть ли у вас приложение для iOS?"):
+        for q in (
+            "Как скачать записи лекций?",
+            "Можно продлить доступ к видео?",
+            "У лекций есть субтитры?",
+            "Есть ли бумажный сертификат?",
+            "Есть ли у вас приложение для iOS?",
+        ):
             with self.subTest(q=q):
                 self.assertEqual(self.corpus.search(q, q, True)["code"], "doc_not_found")
         self.assertEqual(self.shop.mock_calls, [])
 
     def test_mock_router(self):
         model = Mock()
-        model.complete.return_value = Completion('{"action":"search_docs","query":"обучение"}', 1, 1)
+        model.complete.return_value = Completion(
+            '{"action":"search_docs","query":"обучение"}', 1, 1
+        )
         agent = Agent(self.settings, model, self.shop)
         self.assertEqual(agent.ask(None, REPLAY)["answer"], RECORDING_RULE)
         self.assertIn("При прогрессе 75%", agent.ask(None, PROGRESS)["answer"])
@@ -123,17 +155,25 @@ class Paraphrases(unittest.TestCase):
 
     def test_http_and_order_separation(self):
         with TemporaryDirectory() as work:
-            settings = replace(self.settings, db=Path(work)/"temp.db", api_key="",
-                               trace_file=Path(work)/"requests.jsonl")
+            settings = replace(
+                self.settings,
+                db=Path(work) / "temp.db",
+                api_key="",
+                trace_file=Path(work) / "requests.jsonl",
+            )
             with TestClient(create_app(settings, LocalRouter())) as client:
-                for q, expected, source in ((REPLAY, RECORDING_RULE, "courses.md"),
-                                            (PROGRESS, "пока не выдаётся", "rules.md")):
+                for q, expected, source in (
+                    (REPLAY, RECORDING_RULE, "courses.md"),
+                    (PROGRESS, "пока не выдаётся", "rules.md"),
+                ):
                     r = client.post("/ask", json={"text": q})
                     self.assertEqual(r.status_code, 200)
                     self.assertIn(expected, r.json()["answer"])
                     self.assertEqual(r.json()["data"]["source"], source)
                     self.assertNotIn("[", r.json()["answer"])
                 q = "Я прошла 100% курса. Можно получить сертификат по заказу A-107?"
-                self.assertEqual(client.post("/ask", json={"text": q}).json()["code"], "email_required")
+                self.assertEqual(
+                    client.post("/ask", json={"text": q}).json()["code"], "email_required"
+                )
                 r = client.post("/ask", json={"text": q, "email": "anna.belova@example.com"})
                 self.assertEqual(r.json()["code"], "certificate_unavailable")

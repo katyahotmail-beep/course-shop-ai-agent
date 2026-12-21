@@ -1,0 +1,180 @@
+{
+  "evidence_type": "test_double",
+  "passed": true,
+  "rows": [
+    {
+      "expected": "limit",
+      "repeat": 1,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 2,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 3,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "limit",
+          "status": "step_limit"
+        }
+      ]
+    },
+    {
+      "expected": "limit",
+      "repeat": 2,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 2,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 3,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "limit",
+          "status": "step_limit"
+        }
+      ]
+    },
+    {
+      "expected": "limit",
+      "repeat": 3,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 2,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "model",
+          "step": 3,
+          "status": "invalid_action",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        },
+        {
+          "type": "limit",
+          "status": "step_limit"
+        }
+      ]
+    },
+    {
+      "expected": "generation_limit",
+      "repeat": 1,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "generation_limit",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "expected": "generation_limit",
+      "repeat": 2,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "generation_limit",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "expected": "generation_limit",
+      "repeat": 3,
+      "passed": true,
+      "trace": [
+        {
+          "type": "model",
+          "step": 1,
+          "status": "generation_limit",
+          "ms": 0.0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "estimated": false,
+          "cached_prompt_tokens": null
+        }
+      ]
+    }
+  ]
+}

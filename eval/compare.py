@@ -1,5 +1,3 @@
-"""Compare two complete, comparable evaluation datasets and preserve paired failures."""
-
 import argparse
 import json
 from collections import Counter
@@ -50,8 +48,23 @@ SUMMARY_METRICS = (
 )
 
 
+def _count_transitions(baseline_evidence, candidate_evidence):
+    baseline_rows = {(row["id"], row["repetition"]): row for row in baseline_evidence["rows"]}
+    candidate_rows = {(row["id"], row["repetition"]): row for row in candidate_evidence["rows"]}
+    if (
+        len(baseline_rows) != len(baseline_evidence["rows"])
+        or len(candidate_rows) != len(candidate_evidence["rows"])
+        or set(baseline_rows) != set(candidate_rows)
+    ):
+        raise ValueError("Different or duplicated case/repetition pairs")
+    transitions = Counter(
+        (baseline_rows[key]["success"], candidate_rows[key]["success"]) for key in baseline_rows
+    )
+    return transitions
+
+
 def build_comparison_report(baseline_evidence, candidate_evidence):
-    """Render a Markdown report; do not silently compare different eval protocols."""
+
     protocol_fields = (
         "schema_version",
         "eval_sha256",
@@ -61,8 +74,7 @@ def build_comparison_report(baseline_evidence, candidate_evidence):
         "holdout_only",
     )
     if any(
-        baseline_evidence.get(field) != candidate_evidence.get(field)
-        for field in protocol_fields
+        baseline_evidence.get(field) != candidate_evidence.get(field) for field in protocol_fields
     ):
         raise ValueError("Compare only equal eval sets and repetitions")
     baseline_name = baseline_evidence["profile"]
@@ -80,8 +92,7 @@ def build_comparison_report(baseline_evidence, candidate_evidence):
         "|---|---:|---:|",
     ]
     if any(
-        baseline_evidence["version"].get(field)
-        != candidate_evidence["version"].get(field)
+        baseline_evidence["version"].get(field) != candidate_evidence["version"].get(field)
         for field in ("model", "model_revision", "generation")
     ):
         report_lines.insert(
@@ -99,22 +110,8 @@ def build_comparison_report(baseline_evidence, candidate_evidence):
             report_lines.append(
                 f"| {name}: success rate | {baseline_summary[group][name]['success_rate']} | {candidate_summary[group][name]['success_rate']} |"
             )
-    baseline_rows = {
-        (row["id"], row["repetition"]): row for row in baseline_evidence["rows"]
-    }
-    candidate_rows = {
-        (row["id"], row["repetition"]): row for row in candidate_evidence["rows"]
-    }
-    if (
-        len(baseline_rows) != len(baseline_evidence["rows"])
-        or len(candidate_rows) != len(candidate_evidence["rows"])
-        or set(baseline_rows) != set(candidate_rows)
-    ):
-        raise ValueError("Different or duplicated case/repetition pairs")
-    transitions = Counter(
-        (baseline_rows[key]["success"], candidate_rows[key]["success"])
-        for key in baseline_rows
-    )
+    transitions = _count_transitions(baseline_evidence, candidate_evidence)
+
     report_lines += [
         "",
         "## Переходы результатов по парам case/repetition",
@@ -149,9 +146,7 @@ def build_comparison_report(baseline_evidence, candidate_evidence):
     return "\n".join(report_lines) + "\n"
 
 
-def write_comparison_report(
-    baseline_file: Path, candidate_file: Path, output_file: Path
-):
+def write_comparison_report(baseline_file: Path, candidate_file: Path, output_file: Path):
     baseline_evidence = json.loads(Path(baseline_file).read_text(encoding="utf-8"))
     candidate_evidence = json.loads(Path(candidate_file).read_text(encoding="utf-8"))
     report = build_comparison_report(baseline_evidence, candidate_evidence)
@@ -168,11 +163,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("runtime/comparison.md"))
     arguments = parser.parse_args()
     try:
-        print(
-            write_comparison_report(
-                arguments.baseline, arguments.candidate, arguments.output
-            )
-        )
+        print(write_comparison_report(arguments.baseline, arguments.candidate, arguments.output))
     except ValueError as error:
         parser.error(str(error))
 

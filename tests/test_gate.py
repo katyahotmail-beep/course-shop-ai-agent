@@ -35,39 +35,32 @@ class EvidenceV2Tests(unittest.TestCase):
         import tempfile
         from pathlib import Path
         from app.config import Settings
-        from eval.runner import run_eval, load_cases
+        from eval.runner import run_eval
         from app.local import LocalRouter
         from contextlib import redirect_stdout
         import io
 
-        cases = load_cases()
-        with tempfile.TemporaryDirectory() as td, redirect_stdout(io.StringIO()):
+        with tempfile.TemporaryDirectory() as temporary_directory, redirect_stdout(io.StringIO()):
             data = run_eval(
                 "candidate-verified",
-                Path(td) / "evaluation.json",
+                Path(temporary_directory) / "evaluation.json",
                 3,
                 settings=Settings.from_env("candidate-verified", honor_release=False),
                 model=LocalRouter(),
             )
         self.assertEqual(data["summary"]["runs"], 138)
         self.assertEqual(data["summary"]["critical_runs"], 72)
-        self.assertTrue(
-            check(data, require_real=False)["passed"],
-            check(data, require_real=False)["reasons"],
-        )
+        validation = check(data, require_real=False)
+        self.assertTrue(validation["passed"], validation["reasons"])
         self.assertFalse(check(data)["passed"])
 
     def test_trace_and_fingerprint_tampering(self):
         d = demo_evidence()
         d["rows"][0]["tools"] = []
-        self.assertIn(
-            "trace/tool list mismatch", check(d, require_real=False)["reasons"]
-        )
+        self.assertIn("trace/tool list mismatch", check(d, require_real=False)["reasons"])
         d = demo_evidence()
         d["rows"][0]["version_fingerprint"] = "bad"
-        self.assertIn(
-            "row version fingerprint mismatch", check(d, require_real=False)["reasons"]
-        )
+        self.assertIn("row version fingerprint mismatch", check(d, require_real=False)["reasons"])
 
     def test_holdout_cannot_be_omitted(self):
         d = demo_evidence()

@@ -21,19 +21,15 @@ def profile_config(profile: str, root: Path = ROOT) -> dict:
         "candidate-verified",
     }:
         raise ValueError("Unknown profile")
-    return json.loads(
-        (root / "profiles" / f"{profile}.json").read_text(encoding="utf-8")
-    )
+    return json.loads((root / "profiles" / f"{profile}.json").read_text(encoding="utf-8"))
 
 
 def prompt_for(profile: str, root: Path = ROOT) -> str:
-    return (root / "prompts" / profile_config(profile, root)["prompt"]).read_text(
-        encoding="utf-8"
-    )
+    return (root / "prompts" / profile_config(profile, root)["prompt"]).read_text(encoding="utf-8")
 
 
 def source_hash(root: Path = ROOT) -> str:
-    h = hashlib.sha256()
+    hasher = hashlib.sha256()
     for folder in (
         "app",
         "prompts",
@@ -44,20 +40,20 @@ def source_hash(root: Path = ROOT) -> str:
         "dags",
         "tests",
     ):
-        for p in sorted((root / folder).glob("**/*"), key=lambda f: f.as_posix()):
+        for source_file in sorted((root / folder).glob("**/*"), key=lambda f: f.as_posix()):
             if (
-                p.is_file()
-                and p.suffix in {".py", ".txt", ".json", ".jsonl", ".md", ".sql"}
-                and "__pycache__" not in p.parts
+                source_file.is_file()
+                and source_file.suffix in {".py", ".txt", ".json", ".jsonl", ".md", ".sql"}
+                and "__pycache__" not in source_file.parts
             ):
-                h.update(p.relative_to(root).as_posix().encode())
-                h.update(p.read_bytes())
+                hasher.update(source_file.relative_to(root).as_posix().encode())
+                hasher.update(source_file.read_bytes())
     for name in ("requirements.txt", "requirements-ops.txt", "Dockerfile"):
-        p = root / name
-        if p.exists():
-            h.update(name.encode())
-            h.update(p.read_bytes())
-    return h.hexdigest()
+        source_file = root / name
+        if source_file.exists():
+            hasher.update(name.encode())
+            hasher.update(source_file.read_bytes())
+    return hasher.hexdigest()
 
 
 @dataclass(frozen=True)
@@ -84,16 +80,10 @@ class Settings:
         release_id = None
         published_source_hash = None
         expected_fingerprint = None
-        # Opt-in immutable release pointer; explicit profile is for eval/rollback diagnostics.
-        if (
-            honor_release
-            and profile is None
-            and os.environ.get("USE_PUBLISHED_RELEASE") == "1"
-        ):
+        # Явный профиль нужен для оценки и проверки отката.
+        if honor_release and profile is None and os.environ.get("USE_PUBLISHED_RELEASE") == "1":
             pointer = Path(
-                os.environ.get(
-                    "RELEASE_POINTER", str(root / "runtime" / "release" / "active.json")
-                )
+                os.environ.get("RELEASE_POINTER", str(root / "runtime" / "release" / "active.json"))
             )
             rec = json.loads(pointer.read_text(encoding="utf-8"))
             if rec["source_hash"] != source_hash(root):
@@ -112,9 +102,7 @@ class Settings:
                 ("timeout", "QWEN_TIMEOUT", "240", float),
             ]:
                 if rec["generation"][name] != convert(os.environ.get(env, default)):
-                    raise ValueError(
-                        "Published release generation configuration mismatch"
-                    )
+                    raise ValueError("Published release generation configuration mismatch")
         profile_config(selected, root)
         settings = cls(
             selected,
@@ -124,12 +112,8 @@ class Settings:
             float(os.environ.get("QWEN_TIMEOUT", "240")),
             int(os.environ.get("QWEN_MAX_TOKENS", "8192")),
             float(os.environ.get("QWEN_TEMPERATURE", "0")),
-            Path(
-                os.environ.get("SHOP_DB", str(root / "runtime" / "shop.sqlite"))
-            ).resolve(),
-            Path(
-                os.environ.get("TRACE_FILE", str(root / "runtime" / "requests.jsonl"))
-            ).resolve(),
+            Path(os.environ.get("SHOP_DB", str(root / "runtime" / "shop.sqlite"))).resolve(),
+            Path(os.environ.get("TRACE_FILE", str(root / "runtime" / "requests.jsonl"))).resolve(),
             root,
             release_id,
             os.environ.get("QWEN_MODEL_REVISION", "unspecified"),
@@ -143,10 +127,7 @@ class Settings:
             raise ValueError("Invalid Qwen generation settings")
         if not settings.base_url.startswith(("http://", "https://")):
             raise ValueError("QWEN_BASE_URL must be HTTP(S)")
-        if (
-            expected_fingerprint
-            and fingerprint(settings.version()) != expected_fingerprint
-        ):
+        if expected_fingerprint and fingerprint(settings.version()) != expected_fingerprint:
             raise ValueError("Published release fingerprint mismatch")
         return settings
 
@@ -168,8 +149,7 @@ class Settings:
                 "max_model_calls": config["max_steps"],
                 "max_output_tokens_per_call": self.max_tokens,
                 "max_read_retries": config.get("max_tool_retries", 0),
-                "max_tool_calls": config["max_steps"]
-                + config.get("max_tool_retries", 0),
+                "max_tool_calls": config["max_steps"] + config.get("max_tool_retries", 0),
             },
             "source_hash": source_hash(self.root),
             "data_sha256": {

@@ -1,4 +1,5 @@
 """Локальный чат с выбором пункта документа. Отдельная учебная база."""
+
 from dataclasses import replace
 import hashlib
 import json
@@ -10,7 +11,7 @@ from app.provider import Completion
 from app.store import Shop
 from app.telemetry import record_response
 from app.tool_contract import identify
-from .retrieval import Corpus, topic
+from app.rag import Corpus, topic
 
 
 class Router(LocalRouter):
@@ -24,20 +25,29 @@ class Router(LocalRouter):
 
 def build(directory):
     directory.mkdir(parents=True, exist_ok=True)
-    s = replace(Settings.from_env("candidate-verified", honor_release=False),
-                model="offline-router", model_revision="document-search-1", api_key="",
-                db=directory/"shop.sqlite", trace_file=directory/"requests.jsonl")
-    agent = Agent(s, Router(), Shop(s.db, ROOT/"shop/shop.sql"), corpus=Corpus(ROOT))
+    settings = replace(
+        Settings.from_env("candidate-verified", honor_release=False),
+        model="offline-router",
+        model_revision="document-search-1",
+        api_key="",
+        db=directory / "shop.sqlite",
+        trace_file=directory / "requests.jsonl",
+    )
+    agent = Agent(
+        settings, Router(), Shop(settings.db, ROOT / "shop/shop.sql"), corpus=Corpus(ROOT)
+    )
     digest = hashlib.sha256()
     for path in sorted(Path(__file__).parent.glob("*.py")):
         digest.update(path.read_bytes())
-    agent.version_snapshot.update(retriever="document-search-1", extension_sha256=digest.hexdigest())
+    agent.version_snapshot.update(
+        retriever="document-search-1", extension_sha256=digest.hexdigest()
+    )
     agent.version_fingerprint = fingerprint(agent.version_snapshot)
     return agent
 
 
 def main():
-    agent = build(ROOT/"runtime/document_search")
+    agent = build(ROOT / "runtime/document_search")
     print("Автономный чат с поиском по пунктам. /reset сбрасывает адрес, /exit завершает диалог.")
     email = pending = None
     while True:
@@ -68,12 +78,12 @@ def main():
             if not question:
                 print("Адрес принят. Какой у вас вопрос?")
                 continue
-        r = agent.ask(email, question)
-        record_response(agent.settings.trace_file, r, "/ask", 200)
-        pending = question if r["code"] == "email_required" else None
-        print(r["answer"])
-        if r["code"] == "approval_required":
-            print("/confirm", r["data"]["approval_id"], "yes или no")
+        response = agent.ask(email, question)
+        record_response(agent.settings.trace_file, response, "/ask", 200)
+        pending = question if response["code"] == "email_required" else None
+        print(response["answer"])
+        if response["code"] == "approval_required":
+            print("/confirm", response["data"]["approval_id"], "yes или no")
 
 
 if __name__ == "__main__":

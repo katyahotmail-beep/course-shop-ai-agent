@@ -27,7 +27,7 @@ def write_trace(path: Path, record: dict):
 
 
 def record_response(path: Path, response: dict, route: str, http_status: int):
-    # No text, customer IDs, order IDs, approval tokens, prompts or API keys.
+    # В журнал попадают только технические показатели без текста запроса и ключей.
     write_trace(
         path,
         {

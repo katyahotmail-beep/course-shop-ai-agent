@@ -14,7 +14,9 @@ def main():
 
     for profile in PROFILES:
         if not (measurements / (profile + ".json")).is_file():
-            raise SystemExit(f"Серия измерений не завершена. Отсутствует {profile}.json в {measurements}")
+            raise SystemExit(
+                f"Серия измерений не завершена. Отсутствует {profile}.json в {measurements}"
+            )
 
     subprocess.run([sys.executable, "dual.py", "check"], cwd=ROOT, check=True)
     subprocess.run(

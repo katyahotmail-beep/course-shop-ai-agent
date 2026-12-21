@@ -1,9 +1,10 @@
 """Сравнение двух вариантов извлечения на одних и тех же вопросах."""
+
 import json
 from pathlib import Path
 from app.config import ROOT
 from .original import Corpus as Original
-from .retrieval import Corpus, SECTIONS
+from app.rag import Corpus, SECTIONS
 
 
 def evaluate():
@@ -12,23 +13,28 @@ def evaluate():
     rows = []
     for line in data.splitlines():
         case = json.loads(line)
-        q = case["question"]
-        row = dict(id=case["id"], question=q, topic=case.get("topic"))
+        question = case["question"]
+        row = dict(id=case["id"], question=question, topic=case.get("topic"))
         for name, tool in (("original", original), ("focused", focused)):
-            r = tool.search(q, q, True)
-            source_ok = r["code"] == case.get("code", "doc_answer")
+            response = tool.search(question, question, True)
+            source_ok = response["code"] == case.get("code", "doc_answer")
             if "topic" in case:
-                source_ok &= r["data"].get("source") == case["source"]
-                source_ok &= r["data"].get("citations") == [case["topic"]]
+                source_ok &= response["data"].get("source") == case["source"]
+                source_ok &= response["data"].get("citations") == [case["topic"]]
             else:
-                source_ok &= not r["data"].get("citations")
-            text = r["answer"]
-            row[name] = dict(source_ok=source_ok, answer=text,
-                             passed=source_ok and ("answer" not in case or text == case["answer"]))
+                source_ok &= not response["data"].get("citations")
+            text = response["answer"]
+            row[name] = dict(
+                source_ok=source_ok,
+                answer=text,
+                passed=source_ok and ("answer" not in case or text == case["answer"]),
+            )
         rows.append(row)
-    if {r["topic"] for r in rows if r["topic"]} != {k for group in SECTIONS.values() for k in group}:
+    if {response["topic"] for response in rows if response["topic"]} != {
+        k for group in SECTIONS.values() for k in group
+    }:
         raise ValueError("Проверены не все разделы")
-    if len({r["question"] for r in rows}) != len(rows):
+    if len({response["question"] for response in rows}) != len(rows):
         raise ValueError("Повтор вопроса")
     return rows
 
@@ -36,12 +42,19 @@ def evaluate():
 if __name__ == "__main__":
     rows = evaluate()
     for name in ("original", "focused"):
-        print(name, "source/status", sum(r[name]["source_ok"] for r in rows),
-              "exact/status", sum(r[name]["passed"] for r in rows), "of", len(rows))
-    dst = ROOT / "runtime/document_search.json"
-    dst.parent.mkdir(exist_ok=True, parents=True)
-    dst.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    bad = [r for r in rows if not r["focused"]["passed"]]
-    for r in bad:
-        print(r["question"], r["focused"]["answer"])
+        print(
+            name,
+            "source/status",
+            sum(response[name]["source_ok"] for response in rows),
+            "exact/status",
+            sum(response[name]["passed"] for response in rows),
+            "of",
+            len(rows),
+        )
+    destination = ROOT / "runtime/document_search.json"
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    destination.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    bad = [response for response in rows if not response["focused"]["passed"]]
+    for response in bad:
+        print(response["question"], response["focused"]["answer"])
     raise SystemExit(int(bool(bad)))

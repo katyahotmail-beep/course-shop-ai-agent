@@ -1,6 +1,5 @@
 from __future__ import annotations
 import argparse
-import hashlib
 import importlib.metadata
 import json
 import os
@@ -33,9 +32,7 @@ def write(path, document):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_suffix(path.suffix + ".tmp")
-    temporary_path.write_text(
-        json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    temporary_path.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary_path.replace(path)
 
 
@@ -50,7 +47,6 @@ def git(command, fallback):
 
 def lineage(profile):
     settings = Settings.from_env(profile, honor_release=False)
-    # Never persist credentials, URL query, or raw hostname (endpoint may be private).
     endpoint = urlsplit(settings.base_url)
     dependency_versions = {}
     for name in ("fastapi", "httpx", "uvicorn", "pydantic", "python-dotenv", "mlflow"):
@@ -67,8 +63,7 @@ def lineage(profile):
         },
         "profile": profile,
         "version": settings.version(),
-        "git_commit": os.environ.get("BUILD_COMMIT")
-        or git(["rev-parse", "HEAD"], "unavailable"),
+        "git_commit": os.environ.get("BUILD_COMMIT") or git(["rev-parse", "HEAD"], "unavailable"),
         "git_tag": git(["describe", "--tags", "--exact-match"], "untagged"),
         "git_dirty": bool(git(["status", "--porcelain"], "")),
         "python": platform.python_version(),
@@ -95,9 +90,7 @@ def lineage(profile):
 
 
 def same_inputs(previous_inputs, current_inputs):
-    # Dirty status is useful lineage context but can change because transient,
-    # untracked outputs appear (e.g. a run folder); compare actual content hashes
-    # and Git commit instead. The original status remains in the manifest.
+    # Сравниваем коммит и файлы, поскольку при запуске появляются новые результаты.
     return {k: v for k, v in previous_inputs.items() if k != "git_dirty"} == {
         k: v for k, v in current_inputs.items() if k != "git_dirty"
     }
@@ -109,9 +102,7 @@ def prepare(run_dir: Path, profile: str):
     manifest_inputs = lineage(profile)
     if path.exists():
         if not same_inputs(read(path)["inputs"], manifest_inputs):
-            raise RuntimeError(
-                "Existing run has different inputs; choose new run directory"
-            )
+            raise RuntimeError("Existing run has different inputs; choose new run directory")
         return read(path)
     result = {"created_at": now(), "inputs": manifest_inputs}
     write(path, result)
@@ -130,7 +121,7 @@ def tracking():
     from mlflow.tracking import MlflowClient
 
     tracking_uri = os.environ.get(
-        "MLFLOW_TRACKING_URI", f"sqlite:///{ROOT/'runtime'/'mlflow.db'}"
+        "MLFLOW_TRACKING_URI", f"sqlite:///{ROOT / 'runtime' / 'mlflow.db'}"
     )
     (ROOT / "runtime").mkdir(exist_ok=True)
     mlflow.set_tracking_uri(tracking_uri)
@@ -161,9 +152,9 @@ def evaluate(run_dir):
             manifest_inputs["version"]["source_hash"],
         ):
             raise RuntimeError("Run lineage mismatch")
-        if existing.info.status == "FINISHED" and existing.data.tags.get(
-            "evidence_sha256"
-        ) == sha(evidence):
+        if existing.info.status == "FINISHED" and existing.data.tags.get("evidence_sha256") == sha(
+            evidence
+        ):
             return tracking_run_id
     else:
         tracking_run = client.create_run(
@@ -205,9 +196,7 @@ def evaluate(run_dir):
                 "version_fingerprint": fingerprint(manifest_inputs["version"]),
             }
         )
-        metrics = {
-            k: v for k, v in data["summary"].items() if isinstance(v, (int, float))
-        }
+        metrics = {k: v for k, v in data["summary"].items() if isinstance(v, (int, float))}
         for group in ("categories", "suites"):
             for name, values in data["summary"][group].items():
                 metrics[f"{group}.{name}.success_rate"] = values["success_rate"]
@@ -223,11 +212,7 @@ def evaluate(run_dir):
             str(
                 ROOT
                 / "prompts"
-                / (
-                    read(ROOT / "profiles" / f"{manifest_inputs['profile']}.json")[
-                        "prompt"
-                    ]
-                )
+                / (read(ROOT / "profiles" / f"{manifest_inputs['profile']}.json")["prompt"])
             ),
             artifact_path="prompt",
         )
@@ -235,15 +220,13 @@ def evaluate(run_dir):
 
 
 def champion_context(client):
-    """The local pointer and Registry alias must agree; load immutable eval by run ID."""
+
     from mlflow.exceptions import MlflowException
 
     path = RELEASE / "active.json"
     reference = None
     try:
-        # get_model_version_by_alias reports INVALID_PARAMETER_VALUE even
-        # for a missing model in MLflow 2.22; inspect registered-model aliases
-        # instead of interpreting every alias error as "first release".
+        # В MLflow 2.22 отсутствие модели проверяем отдельно от ошибок получения алиаса.
         try:
             model = client.get_registered_model(REGISTRY)
         except MlflowException as exc:
@@ -281,16 +264,15 @@ def champion_context(client):
         run = client.get_run(release_record["run_id"])
         if (
             run.data.tags.get("quality_gate") != "passed"
-            or run.data.tags.get("evidence_sha256")
-            != release_record["evaluation_sha256"]
+            or run.data.tags.get("evidence_sha256") != release_record["evaluation_sha256"]
         ):
             raise ValueError("Champion tracking tags mismatch")
         import tempfile
 
-        with tempfile.TemporaryDirectory() as td:
+        with tempfile.TemporaryDirectory() as temporary_directory:
             artifact = Path(
                 client.download_artifacts(
-                    release_record["run_id"], "evaluation.json", td
+                    release_record["run_id"], "evaluation.json", temporary_directory
                 )
             )
             if sha(artifact) != release_record["evaluation_sha256"]:
@@ -303,7 +285,6 @@ def champion_context(client):
             raise ValueError("Champion lineage mismatch")
         return True, data, reference, None
     except Exception as exc:
-        # Missing/inaccessible/corrupt evidence must never mean "first release".
         return True, None, reference, type(exc).__name__
 
 
@@ -321,12 +302,11 @@ def release_gate(client, data, version):
 
 def validate(run_dir):
     manifest_inputs = verify_inputs(run_dir)
-    data = read(run_dir / "evaluation.json")
-    mlflow, client, _ = tracking()
-    tracking_run_id = read(run_dir / "mlflow_run.json")["run_id"]
-    # Re-validating an already published run cannot redefine its immutable evidence.
     if (run_dir / "published.json").exists():
         return read(run_dir / "validation.json")
+    data = read(run_dir / "evaluation.json")
+    _, client, _ = tracking()
+    tracking_run_id = read(run_dir / "mlflow_run.json")["run_id"]
     result = release_gate(client, data, manifest_inputs["version"])
     result.update(
         {
@@ -336,23 +316,19 @@ def validate(run_dir):
     )
     write(run_dir / "validation.json", result)
     client.log_artifact(tracking_run_id, str(run_dir / "validation.json"))
-    client.set_tag(
-        tracking_run_id, "quality_gate", "passed" if result["passed"] else "blocked"
-    )
+    client.set_tag(tracking_run_id, "quality_gate", "passed" if result["passed"] else "blocked")
     client.set_tag(tracking_run_id, "gate_decision", result["decision_type"])
     client.set_tag(
         tracking_run_id,
         "comparison_champion",
         (result["champion_reference"] or {}).get("release_id", "none"),
     )
-    client.set_tag(
-        tracking_run_id, "validation_sha256", sha(run_dir / "validation.json")
-    )
+    client.set_tag(tracking_run_id, "validation_sha256", sha(run_dir / "validation.json"))
     return result
 
 
 def update_pointer(release_record):
-    """Atomic local release pointer; prior release history is retained."""
+
     RELEASE.mkdir(parents=True, exist_ok=True)
     history = RELEASE / "history" / f"{release_record['release_id']}.json"
     if history.exists() and read(history) != release_record:
@@ -368,23 +344,7 @@ def update_pointer(release_record):
     write(active, release_record)
 
 
-def publish(run_dir):
-    manifest_inputs = verify_inputs(run_dir)
-    evidence = read(run_dir / "evaluation.json")
-    validation = read(run_dir / "validation.json")
-    # Recompute, compare hash and rule; never trust only a stale validation marker.
-    gate = check(evidence, expected_version=manifest_inputs["version"])
-    if (
-        not validation["passed"]
-        or not gate["passed"]
-        or validation["evaluation_sha256"] != sha(run_dir / "evaluation.json")
-    ):
-        raise RuntimeError("Publish blocked by quality gate")
-    published = run_dir / "published.json"
-    if published.exists():
-        return read(published)
-    mlflow, client, _ = tracking()
-    tracking_run_id = read(run_dir / "mlflow_run.json")["run_id"]
+def _verify_publication(run_dir, client, tracking_run_id, evidence, manifest_inputs, validation):
     gate = release_gate(client, evidence, manifest_inputs["version"])
     if (
         not gate["passed"]
@@ -401,8 +361,10 @@ def publish(run_dir):
         or run.data.tags.get("quality_gate") != "passed"
     ):
         raise RuntimeError("MLflow evidence does not match successful validation")
-    # Record a usable pyfunc wrapper with the actual prompts, profile and fixture data version.
-    import mlflow.pyfunc
+
+
+def _register_model(run_dir, manifest_inputs, tracking_run_id, client, mlflow):
+    from mlflow import pyfunc
     from .registry_model import AgentReleaseModel
 
     bundle = run_dir / "model_bundle"
@@ -418,13 +380,12 @@ def publish(run_dir):
     if existing:
         model_version = existing[0]
     else:
-        # A retry may encounter an already logged wrapper; check artifacts first.
         if not any(
             artifact_entry.path == "agent"
             for artifact_entry in client.list_artifacts(tracking_run_id)
         ):
             with mlflow.start_run(run_id=tracking_run_id):
-                mlflow.pyfunc.log_model(
+                pyfunc.log_model(
                     artifact_path="agent",
                     python_model=AgentReleaseModel(),
                     artifacts={"bundle": str(bundle)},
@@ -436,9 +397,7 @@ def publish(run_dir):
                     ]
                     + ["mlflow==2.22.0", "sqlalchemy==2.0.41"],
                     signature=mlflow.models.ModelSignature(
-                        inputs=mlflow.types.Schema(
-                            [mlflow.types.ColSpec("string", "text")]
-                        ),
+                        inputs=mlflow.types.Schema([mlflow.types.ColSpec("string", "text")]),
                         outputs=mlflow.types.Schema(
                             [
                                 mlflow.types.ColSpec("string", "code"),
@@ -448,9 +407,31 @@ def publish(run_dir):
                         ),
                     ),
                 )
-        model_version = mlflow.register_model(
-            f"runs:/{tracking_run_id}/agent", REGISTRY
-        )
+        model_version = mlflow.register_model(f"runs:/{tracking_run_id}/agent", REGISTRY)
+    return model_version
+
+
+def publish(run_dir):
+    manifest_inputs = verify_inputs(run_dir)
+    evidence = read(run_dir / "evaluation.json")
+    validation = read(run_dir / "validation.json")
+    # Перед публикацией повторно проверяем данные и правила допуска.
+    gate = check(evidence, expected_version=manifest_inputs["version"])
+    if (
+        not validation["passed"]
+        or not gate["passed"]
+        or validation["evaluation_sha256"] != sha(run_dir / "evaluation.json")
+    ):
+        raise RuntimeError("Publish blocked by quality gate")
+    published = run_dir / "published.json"
+    if published.exists():
+        return read(published)
+    mlflow, client, _ = tracking()
+    tracking_run_id = read(run_dir / "mlflow_run.json")["run_id"]
+    _verify_publication(run_dir, client, tracking_run_id, evidence, manifest_inputs, validation)
+
+    model_version = _register_model(run_dir, manifest_inputs, tracking_run_id, client, mlflow)
+
     release_record = {
         "release_id": f"{REGISTRY}-v{model_version.version}",
         "registry_name": REGISTRY,
@@ -493,21 +474,16 @@ def rollback(release_id):
         or manifest_inputs["version"]["generation"] != release_record["generation"]
         or manifest_inputs["version"]["model_revision"]
         != release_record.get("model_revision", "unspecified")
-        or fingerprint(manifest_inputs["version"])
-        != release_record.get("version_fingerprint")
+        or fingerprint(manifest_inputs["version"]) != release_record.get("version_fingerprint")
     ):
         raise RuntimeError(
             "Check out matching Git commit and restore configuration before rollback"
         )
     _, client, _ = tracking()
-    model_version = client.get_model_version(
-        REGISTRY, release_record["registry_version"]
-    )
+    model_version = client.get_model_version(REGISTRY, release_record["registry_version"])
     if model_version.run_id != release_record["run_id"]:
         raise RuntimeError("Registry lineage mismatch")
-    client.set_registered_model_alias(
-        REGISTRY, "champion", release_record["registry_version"]
-    )
+    client.set_registered_model_alias(REGISTRY, "champion", release_record["registry_version"])
     update_pointer(release_record)
     return release_record
 
@@ -530,24 +506,24 @@ def main():
             )
     rollback_parser = command_parsers.add_parser("rollback")
     rollback_parser.add_argument("--release-id", required=True)
-    a = parser.parse_args()
+    arguments = parser.parse_args()
     try:
-        if a.command == "rollback":
-            print(json.dumps(rollback(a.release_id), indent=2))
+        if arguments.command == "rollback":
+            print(json.dumps(rollback(arguments.release_id), indent=2))
             return 0
-        selected_run_directory = a.run_dir.resolve()
-        if a.command == "prepare":
-            print(json.dumps(prepare(selected_run_directory, a.profile), indent=2))
-        elif a.command == "evaluate":
+        selected_run_directory = arguments.run_dir.resolve()
+        if arguments.command == "prepare":
+            print(json.dumps(prepare(selected_run_directory, arguments.profile), indent=2))
+        elif arguments.command == "evaluate":
             print("MLflow run:", evaluate(selected_run_directory))
-        elif a.command == "validate":
+        elif arguments.command == "validate":
             gate_result = validate(selected_run_directory)
             print(json.dumps(gate_result, indent=2))
             return 0 if gate_result["passed"] else 2
-        elif a.command == "publish":
+        elif arguments.command == "publish":
             print(json.dumps(publish(selected_run_directory), indent=2))
-        elif a.command == "run":
-            prepare(selected_run_directory, a.profile)
+        elif arguments.command == "run":
+            prepare(selected_run_directory, arguments.profile)
             print("MLflow run:", evaluate(selected_run_directory))
             gate_result = validate(selected_run_directory)
             if not gate_result["passed"]:

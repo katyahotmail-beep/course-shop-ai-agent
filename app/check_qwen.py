@@ -1,5 +1,3 @@
-"""Real preflight for configured OpenAI-compatible local Qwen."""
-
 import sys
 from .config import Settings
 from .provider import GenerationLimitExceeded, QwenClient, ProviderError
@@ -7,9 +5,9 @@ from .agent import parse_action
 
 
 def main():
-    s = Settings.from_env(honor_release=False)
+    settings = Settings.from_env(honor_release=False)
     try:
-        c = QwenClient(s).complete(
+        completion = QwenClient(settings).complete(
             [
                 {
                     "role": "system",
@@ -20,13 +18,13 @@ def main():
         )
         print(
             "Model:",
-            s.model,
+            settings.model,
             "parsed action:",
-            parse_action(c.content)[0],
+            parse_action(completion.content)[0],
             "tokens:",
-            c.prompt_tokens + c.completion_tokens,
+            completion.prompt_tokens + completion.completion_tokens,
             "estimated:",
-            c.estimated,
+            completion.estimated,
         )
     except GenerationLimitExceeded:
         print("generation_limit: проверьте QWEN_MAX_TOKENS", file=sys.stderr)

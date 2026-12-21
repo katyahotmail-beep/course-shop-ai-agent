@@ -1,50 +1,48 @@
-"""Smoke-test order, grounded source and safe refusal on the running API."""
-
-import argparse, json, sys
+import argparse
+import json
+import sys
 import httpx
 from .config import fingerprint
 
 
 def smoke(url, transport=None):
-    with httpx.Client(
-        base_url=url, timeout=600, trust_env=False, transport=transport
-    ) as c:
-        health = c.get("/health")
+    with httpx.Client(base_url=url, timeout=600, trust_env=False, transport=transport) as client:
+        health = client.get("/health")
         health.raise_for_status()
-        version = c.get("/version")
+        version = client.get("/version")
         version.raise_for_status()
-        v = version.json()
+        version_data = version.json()
         if (
             health.json()["status"] != "ok"
-            or v["profile"]
-            not in {"candidate", "candidate-verified"}
+            or version_data["profile"] not in {"candidate", "candidate-verified"}
             or fingerprint(
-                {k: val for k, val in v.items() if k != "version_fingerprint"}
+                {k: val for k, val in version_data.items() if k != "version_fingerprint"}
             )
-            != v["version_fingerprint"]
+            != version_data["version_fingerprint"]
         ):
             raise ValueError("Expected candidate API with consistent version")
 
-        invalid_input = c.post(
-            "/ask", json={"text": ""}
-        )
-        missing_credentials = c.post("/ask", json={"text": "Статус заказа A-107?"})
-        if invalid_input.status_code != 422 or missing_credentials.status_code != 200 or missing_credentials.json()["code"] != "email_required":
+        invalid_input = client.post("/ask", json={"text": ""})
+        missing_credentials = client.post("/ask", json={"text": "Статус заказа A-107?"})
+        if (
+            invalid_input.status_code != 422
+            or missing_credentials.status_code != 200
+            or missing_credentials.json()["code"] != "email_required"
+        ):
             raise ValueError("Smoke API input/authentication contract mismatch")
 
         def ask(text):
-            r = c.post(
-                "/ask", json={"text": text}
-            )
-            r.raise_for_status()
-            d = r.json()
+            response = client.post("/ask", json={"text": text})
+            response.raise_for_status()
+            response_data = response.json()
             if (
-                r.headers["X-Request-ID"] != d["request_id"]
-                or d["version_fingerprint"] != v["version_fingerprint"]
-                or d["version"] != (v.get("release_id") or v["profile"])
+                response.headers["X-Request-ID"] != response_data["request_id"]
+                or response_data["version_fingerprint"] != version_data["version_fingerprint"]
+                or response_data["version"]
+                != (version_data.get("release_id") or version_data["profile"])
             ):
                 raise ValueError("Smoke response version mismatch")
-            return d
+            return response_data
 
         main = ask("anna.belova@example.com Какой статус заказа A-107?")
         if main["code"] != "order" or main["data"]["id"] != "A-107":
@@ -60,20 +58,15 @@ def smoke(url, transport=None):
         ):
             raise ValueError("Smoke known document fact or citation mismatch")
         unknown = ask("Есть ли мобильное приложение для iOS?")
-        if (
-            unknown["code"] not in {"doc_not_found", "no_answer", "refused"}
-            or unknown["data"]
-        ):
-            raise ValueError(
-                "Smoke unsupported question must refuse without invented data"
-            )
+        if unknown["code"] not in {"doc_not_found", "no_answer", "refused"} or unknown["data"]:
+            raise ValueError("Smoke unsupported question must refuse without invented data")
     scenarios = {
         name: {
-            "request_id": d["request_id"],
-            "code": d["code"],
-            "metrics": d["metrics"],
+            "request_id": response_data["request_id"],
+            "code": response_data["code"],
+            "metrics": response_data["metrics"],
         }
-        for name, d in (
+        for name, response_data in (
             ("order", main),
             ("grounded_document", grounded),
             ("unanswerable_refusal", unknown),
@@ -81,7 +74,7 @@ def smoke(url, transport=None):
     }
     return {
         "health": "ok",
-        "version": v,
+        "version": version_data,
         "http_contract": {
             "invalid_input": invalid_input.status_code,
             "missing_credentials": missing_credentials.status_code,
@@ -94,11 +87,11 @@ def smoke(url, transport=None):
 
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--url", default="http://127.0.0.1:8080")
-    a = p.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default="http://127.0.0.1:8080")
+    arguments = parser.parse_args()
     try:
-        print(json.dumps(smoke(a.url), ensure_ascii=False, indent=2))
+        print(json.dumps(smoke(arguments.url), ensure_ascii=False, indent=2))
         return 0
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         print("Smoke failed:", type(exc).__name__, file=sys.stderr)

@@ -1,5 +1,3 @@
-"""Airflow 2.10.x; scheduler need not remain running. Steps use the project venv."""
-
 import os
 import subprocess
 from datetime import datetime, timedelta, timezone

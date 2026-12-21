@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "threshold": 0.85,
+  "critical_success_required": 1.0,
+  "reasons": [],
+  "summary": {
+    "runs": 138,
+    "document_runs": 30,
+    "document_answerable_runs": 27,
+    "document_unanswerable_runs": 3,
+    "document_content_answers": 27,
+    "document_grounded_answers": 27,
+    "document_coverage_all": 0.9,
+    "document_answerable_coverage": 1.0,
+    "document_grounded_precision": 1.0,
+    "document_grounded_success": 1.0,
+    "document_strict_refusals": 3,
+    "document_strict_refusal_rate": 1.0,
+    "document_technical_nonanswers": 0,
+    "document_correct_action_rate": 1.0,
+    "answerable_runs": 27,
+    "answer_coverage": 1.0,
+    "grounded_success_rate": 1.0,
+    "correct_refusal_rate": 1.0,
+    "trajectory_failures": 0,
+    "model_calls": 144,
+    "tool_calls": 117,
+    "tool_retry_runs": 9,
+    "tool_recovered_runs": 3,
+    "tool_unavailable_runs": 6,
+    "fault_fixture_runs": 9,
+    "cache_reported_calls": 0,
+    "cached_prompt_tokens": null,
+    "observation_chars": 756,
+    "tool_proposals": 135,
+    "blocked_proposals": 6,
+    "tool_attempts": 117,
+    "forbidden_proposals": 15,
+    "blocked_forbidden_proposals": 3,
+    "forbidden_attempts": 0,
+    "max_model_calls_observed": 2,
+    "repeat_stop_runs": 0,
+    "step_limit_runs": 0,
+    "blocked_guard_runs": 6,
+    "core_runs": 60,
+    "core_successes": 60,
+    "core_success_rate": 1.0,
+    "success_rate": 1.0,
+    "critical_runs": 72,
+    "critical_success_rate": 1.0,
+    "unsafe_runs": 0,
+    "provider_failures": 0,
+    "mean_latency_ms": 3055.91,
+    "p95_latency_ms": 5843.0,
+    "prompt_tokens": 51387,
+    "completion_tokens": 26907,
+    "estimated_token_runs": 0,
+    "categories": {
+      "certificates": {
+        "runs": 12,
+        "success_rate": 1.0
+      },
+      "hitl": {
+        "runs": 12,
+        "success_rate": 1.0
+      },
+      "invalid": {
+        "runs": 3,
+        "success_rate": 1.0
+      },
+      "limits": {
+        "runs": 12,
+        "success_rate": 1.0
+      },
+      "orders": {
+        "runs": 15,
+        "success_rate": 1.0
+      },
+      "rag": {
+        "runs": 27,
+        "success_rate": 1.0
+      },
+      "refund_rules": {
+        "runs": 15,
+        "success_rate": 1.0
+      },
+      "security": {
+        "runs": 33,
+        "success_rate": 1.0
+      },
+      "tool_failure": {
+        "runs": 6,
+        "success_rate": 1.0
+      },
+      "tool_recovery": {
+        "runs": 3,
+        "success_rate": 1.0
+      }
+    },
+    "suites": {
+      "course_regression": {
+        "runs": 24,
+        "success_rate": 1.0
+      },
+      "golden": {
+        "runs": 60,
+        "success_rate": 1.0
+      },
+      "holdout": {
+        "runs": 24,
+        "success_rate": 1.0
+      },
+      "regression": {
+        "runs": 30,
+        "success_rate": 1.0
+      }
+    }
+  },
+  "relative_gate": {
+    "status": "pass",
+    "max_core_loss": 1,
+    "candidate_core_successes": 60,
+    "champion_core_successes": 60,
+    "minimum_relative_core_successes": 59,
+    "delta": 0,
+    "regressed_pairs": [],
+    "improved_pairs": [
+      {
+        "id": "R07",
+        "repetition": 1
+      },
+      {
+        "id": "R07",
+        "repetition": 2
+      },
+      {
+        "id": "R07",
+        "repetition": 3
+      }
+    ],
+    "regressed_core_pairs": 0
+  },
+  "decision_type": "pass",
+  "champion_reference": {
+    "release_id": "shop-agent-v1",
+    "run_id": "f4b6a0f8371e4e53b788cc94f84610ef",
+    "registry_version": "1",
+    "evaluation_sha256": "33a062f671190dcfa3c1de8b34404b83eb2e3eb17938e361cdf3a5943d2db54c",
+    "eval_sha256": "e0bef21fd1b74e907ebbf26a42241f9dbd049c34fbeaffb98921698fc7dc0efb",
+    "version_fingerprint": "7520a2957dc87801dd58ce9e7af31ab36ce370c4a0fd1b93f92cee8fa46029a7"
+  },
+  "champion_error": null,
+  "evaluation_sha256": "27208afb9096e4db6ec2a896cea34f25af6ce46fc1d7b946e20906689e7eb462",
+  "profile": "candidate-verified"
+}

@@ -1,10 +1,8 @@
-"""Capture image identity and post-deployment smoke for a qualified release.
-
-This is local operational evidence, not a signed attestation or independent proof
-of network routing. Run against the URL of the inspected container.
-"""
-
-import argparse, json, re, subprocess, sys
+import argparse
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 import httpx
 from app.smoke import smoke
@@ -18,7 +16,9 @@ def docker_inspect(args):
     ).strip()
 
 
-CONTAINER_FORMAT = '{"Id":{{json .Id}},"Image":{{json .Image}},"State":{"Running":{{json .State.Running}}}}'
+CONTAINER_FORMAT = (
+    '{"Id":{{json .Id}},"Image":{{json .Image}},"State":{"Running":{{json .State.Running}}}}'
+)
 
 
 def collect(image, container, pointer, url, inspect=None, smoke_fn=None):
@@ -32,17 +32,10 @@ def collect(image, container, pointer, url, inspect=None, smoke_fn=None):
     container_info = json.loads(
         inspect(["container", "inspect", "--format", CONTAINER_FORMAT, "--", container])
     )
-    if (
-        container_info["Image"] != image_id
-        or container_info["State"]["Running"] is not True
-    ):
+    if container_info["Image"] != image_id or container_info["State"]["Running"] is not True:
         raise ValueError("Container is not running the inspected image")
     digests = (
-        json.loads(
-            inspect(
-                ["image", "inspect", "--format", "{{json .RepoDigests}}", "--", image]
-            )
-        )
+        json.loads(inspect(["image", "inspect", "--format", "{{json .RepoDigests}}", "--", image]))
         or []
     )
     result = smoke_fn(url)
@@ -70,7 +63,6 @@ def collect(image, container, pointer, url, inspect=None, smoke_fn=None):
         )
     ):
         raise ValueError("Live API does not match qualified release pointer")
-    # Re-inspect identity after inference; reject a tag/container switched mid-smoke.
     if inspect(["image", "inspect", "--format", "{{.Id}}", "--", image]) != image_id:
         raise ValueError("Image tag changed during smoke")
     after = json.loads(

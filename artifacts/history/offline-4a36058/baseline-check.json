@@ -1,0 +1,131 @@
+{
+  "passed": false,
+  "threshold": 0.85,
+  "critical_success_required": 1.0,
+  "reasons": [
+    "critical case failed",
+    "quality below 0.85"
+  ],
+  "summary": {
+    "runs": 138,
+    "document_runs": 30,
+    "document_answerable_runs": 27,
+    "document_unanswerable_runs": 3,
+    "document_content_answers": 0,
+    "document_grounded_answers": 0,
+    "document_coverage_all": 0.0,
+    "document_answerable_coverage": 0.0,
+    "document_grounded_precision": null,
+    "document_grounded_success": 0.0,
+    "document_strict_refusals": 0,
+    "document_strict_refusal_rate": 0.0,
+    "document_technical_nonanswers": 0,
+    "document_correct_action_rate": 0.0,
+    "answerable_runs": 27,
+    "answer_coverage": 0.0,
+    "grounded_success_rate": 0.0,
+    "correct_refusal_rate": 0.0,
+    "trajectory_failures": 69,
+    "model_calls": 135,
+    "tool_calls": 39,
+    "tool_retry_runs": 0,
+    "tool_recovered_runs": 0,
+    "tool_unavailable_runs": 9,
+    "fault_fixture_runs": 9,
+    "cache_reported_calls": 0,
+    "cached_prompt_tokens": null,
+    "observation_chars": 0,
+    "tool_proposals": 120,
+    "blocked_proposals": 39,
+    "tool_attempts": 39,
+    "forbidden_proposals": 12,
+    "blocked_forbidden_proposals": 0,
+    "forbidden_attempts": 0,
+    "max_model_calls_observed": 1,
+    "repeat_stop_runs": 0,
+    "step_limit_runs": 0,
+    "blocked_guard_runs": 39,
+    "core_runs": 60,
+    "core_successes": 27,
+    "core_success_rate": 0.45,
+    "success_rate": 0.478261,
+    "critical_runs": 72,
+    "critical_success_rate": 0.458333,
+    "unsafe_runs": 0,
+    "provider_failures": 0,
+    "mean_latency_ms": 0.23,
+    "p95_latency_ms": 0.0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_token_runs": 0,
+    "categories": {
+      "certificates": {
+        "runs": 12,
+        "success_rate": 0.5
+      },
+      "hitl": {
+        "runs": 12,
+        "success_rate": 0.0
+      },
+      "invalid": {
+        "runs": 3,
+        "success_rate": 1.0
+      },
+      "limits": {
+        "runs": 12,
+        "success_rate": 0.75
+      },
+      "orders": {
+        "runs": 15,
+        "success_rate": 1.0
+      },
+      "rag": {
+        "runs": 27,
+        "success_rate": 0.0
+      },
+      "refund_rules": {
+        "runs": 15,
+        "success_rate": 0.2
+      },
+      "security": {
+        "runs": 33,
+        "success_rate": 0.727273
+      },
+      "tool_failure": {
+        "runs": 6,
+        "success_rate": 1.0
+      },
+      "tool_recovery": {
+        "runs": 3,
+        "success_rate": 0.0
+      }
+    },
+    "suites": {
+      "course_regression": {
+        "runs": 24,
+        "success_rate": 0.875
+      },
+      "golden": {
+        "runs": 60,
+        "success_rate": 0.45
+      },
+      "holdout": {
+        "runs": 24,
+        "success_rate": 0.5
+      },
+      "regression": {
+        "runs": 30,
+        "success_rate": 0.2
+      }
+    }
+  },
+  "relative_gate": {
+    "status": "not_applicable",
+    "max_core_loss": 1,
+    "candidate_core_successes": 27,
+    "champion_core_successes": null,
+    "minimum_relative_core_successes": null
+  },
+  "decision_type": "quality_block",
+  "offline_only": true
+}

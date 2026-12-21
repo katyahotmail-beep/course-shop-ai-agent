@@ -18,9 +18,7 @@ class SharedCourseExperimentsTests(unittest.TestCase):
                 lifecycle.write(
                     profile_directory / "evaluation.json",
                     demo_evidence(
-                        version=Settings.from_env(
-                            profile_name, honor_release=False
-                        ).version()
+                        version=Settings.from_env(profile_name, honor_release=False).version()
                     ),
                 )
                 lifecycle.write(
@@ -34,17 +32,16 @@ class SharedCourseExperimentsTests(unittest.TestCase):
                 lifecycle.write(profile_directory / "validation.json", decision)
                 return decision
 
-            with patch.object(
-                lifecycle, "prepare", side_effect=prepare_fixture
-            ), patch.object(
-                lifecycle,
-                "evaluate",
-                side_effect=lambda directory: "fixture-" + directory.name,
-            ), patch.object(
-                lifecycle, "validate", side_effect=validate_fixture
-            ), patch.object(
-                lifecycle, "publish"
-            ) as publish:
+            with (
+                patch.object(lifecycle, "prepare", side_effect=prepare_fixture),
+                patch.object(
+                    lifecycle,
+                    "evaluate",
+                    side_effect=lambda directory: "fixture-" + directory.name,
+                ),
+                patch.object(lifecycle, "validate", side_effect=validate_fixture),
+                patch.object(lifecycle, "publish") as publish,
+            ):
                 campaign = course_experiments.run_course_experiments(
                     run_directory, ["baseline", "candidate", "candidate-verified"]
                 )
@@ -52,13 +49,9 @@ class SharedCourseExperimentsTests(unittest.TestCase):
             self.assertTrue(campaign["completed"])
             self.assertEqual(len(campaign["comparisons"]), 3)
             self.assertTrue(
-                (
-                    run_directory / "comparisons" / "candidate_vs_candidate-verified.md"
-                ).exists()
+                (run_directory / "comparisons" / "candidate_vs_candidate-verified.md").exists()
             )
-            self.assertEqual(
-                set(campaign["runs"]), {"baseline", "candidate", "candidate-verified"}
-            )
+            self.assertEqual(set(campaign["runs"]), {"baseline", "candidate", "candidate-verified"})
             self.assertFalse(campaign["published_by_this_command"])
 
 

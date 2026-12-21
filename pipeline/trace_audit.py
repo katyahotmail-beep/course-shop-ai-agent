@@ -1,6 +1,5 @@
-"""Follow a recorded service request back to immutable Registry/eval evidence."""
-
-import argparse, json, tempfile
+import argparse
+import tempfile
 from pathlib import Path
 from app.config import ROOT, sha, fingerprint
 from app.monitor import read_jsonl
@@ -13,7 +12,6 @@ def trace_audit(request_id, log, release_dir, client):
         raise ValueError("Choose exactly one request_id in the log")
     row = matches[0]
     release_id = row.get("version", "")
-    # Do not guess a published release from a dev profile or from ACTIVE today.
     if (
         not isinstance(release_id, str)
         or not release_id.startswith(REGISTRY + "-v")
@@ -25,8 +23,8 @@ def trace_audit(request_id, log, release_dir, client):
         "version_fingerprint"
     ):
         raise ValueError("Request and release history mismatch")
-    mv = client.get_model_version(REGISTRY, rec["registry_version"])
-    if mv.run_id != rec["run_id"]:
+    model_version = client.get_model_version(REGISTRY, rec["registry_version"])
+    if model_version.run_id != rec["run_id"]:
         raise ValueError("Registry run ID mismatch")
     run = client.get_run(rec["run_id"])
     if (
@@ -34,18 +32,22 @@ def trace_audit(request_id, log, release_dir, client):
         or run.data.tags.get("evidence_sha256") != rec["evaluation_sha256"]
     ):
         raise ValueError("Release is missing qualified tracking evidence")
-    with tempfile.TemporaryDirectory() as td:
-        ev_path = Path(client.download_artifacts(rec["run_id"], "evaluation.json", td))
-        m_path = Path(client.download_artifacts(rec["run_id"], "manifest.json", td))
+    with tempfile.TemporaryDirectory() as temporary_directory:
+        ev_path = Path(
+            client.download_artifacts(rec["run_id"], "evaluation.json", temporary_directory)
+        )
+        m_path = Path(
+            client.download_artifacts(rec["run_id"], "manifest.json", temporary_directory)
+        )
         if sha(ev_path) != rec["evaluation_sha256"]:
             raise ValueError("Evaluation checksum mismatch")
-        ev = read(ev_path)
+        evidence = read(ev_path)
         manifest = read(m_path)["inputs"]
     if (
-        ev["version"] != manifest["version"]
-        or fingerprint(ev["version"]) != rec["version_fingerprint"]
-        or ev["eval_sha256"] != rec["eval_sha256"]
-        or ev["eval_files"] != rec["eval_files"]
+        evidence["version"] != manifest["version"]
+        or fingerprint(evidence["version"]) != rec["version_fingerprint"]
+        or evidence["eval_sha256"] != rec["eval_sha256"]
+        or evidence["eval_files"] != rec["eval_files"]
         or manifest["git_commit"] != rec["git_commit"]
         or manifest["data_sha256"] != rec["data_sha256"]
     ):
@@ -74,10 +76,10 @@ def trace_audit(request_id, log, release_dir, client):
             )
         },
         "evaluation": {
-            "evidence_type": ev["evidence_type"],
-            "core_success_rate": ev["summary"]["core_success_rate"],
-            "critical_success_rate": ev["summary"]["critical_success_rate"],
-            "runs": ev["summary"]["runs"],
+            "evidence_type": evidence["evidence_type"],
+            "core_success_rate": evidence["summary"]["core_success_rate"],
+            "critical_success_rate": evidence["summary"]["critical_success_rate"],
+            "runs": evidence["summary"]["runs"],
         },
     }
 

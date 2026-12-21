@@ -33,11 +33,7 @@ class Model(Protocol):
 
 
 class QwenClient:
-    """OpenAI-compatible /chat/completions; no dependence on a vendor-specific tool API."""
-
-    def __init__(
-        self, settings: Settings, transport: httpx.BaseTransport | None = None
-    ):
+    def __init__(self, settings: Settings, transport: httpx.BaseTransport | None = None):
         self.settings = settings
         self.transport = transport
 
@@ -72,8 +68,9 @@ class QwenClient:
             usage = data.get("usage") or {}
             if not isinstance(usage, dict):
                 usage = {}
-            prompt_tokens, completion_tokens = usage.get("prompt_tokens"), usage.get(
-                "completion_tokens"
+            prompt_tokens, completion_tokens = (
+                usage.get("prompt_tokens"),
+                usage.get("completion_tokens"),
             )
             estimated = not (
                 type(prompt_tokens) is int
@@ -82,16 +79,12 @@ class QwenClient:
                 and completion_tokens >= 0
             )
             if estimated:
-                # Approximation only; actual provider counters are preferred.
-                prompt_tokens = sum(
-                    max(1, (len(m["content"]) + 2) // 3) for m in messages
-                )
+                # Оцениваем расход, если провайдер не вернул счетчики.
+                prompt_tokens = sum(max(1, (len(m["content"]) + 2) // 3) for m in messages)
                 completion_tokens = max(1, (len(content) + 2) // 3)
             usage_details = usage.get("prompt_tokens_details") or {}
             cached_prompt_tokens = (
-                usage_details.get("cached_tokens")
-                if isinstance(usage_details, dict)
-                else None
+                usage_details.get("cached_tokens") if isinstance(usage_details, dict) else None
             )
             cached_prompt_tokens = (
                 cached_prompt_tokens
@@ -113,6 +106,4 @@ class QwenClient:
         except httpx.TimeoutException as exc:
             raise ProviderTimeout("Local model timed out") from exc
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
-            raise ProviderError(
-                "Local model unavailable or malformed response"
-            ) from exc
+            raise ProviderError("Local model unavailable or malformed response") from exc

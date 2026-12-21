@@ -1,5 +1,3 @@
-"""Evaluate agent profiles on the same cases and compare their recorded runs."""
-
 from __future__ import annotations
 
 import argparse
@@ -17,7 +15,7 @@ AVAILABLE_PROFILES = (
 
 
 def run_course_experiments(run_directory: Path, profile_names: list[str]):
-    """Evaluate and validate; never select or publish a model behind the user's back."""
+
     if len(profile_names) < 2 or len(set(profile_names)) != len(profile_names):
         raise ValueError("Select at least two distinct profiles")
     if any(profile_name not in AVAILABLE_PROFILES for profile_name in profile_names):
@@ -71,11 +69,8 @@ def run_course_experiments(run_directory: Path, profile_names: list[str]):
                 "Campaign stopped; repair the problem and use a new directory rather than overwriting evidence."
             )
             return campaign
-    # Every pair uses the exact same evidence files already registered with MLflow.
     for first_profile, second_profile in itertools.combinations(profile_names, 2):
-        comparison_file = (
-            run_directory / "comparisons" / f"{first_profile}_vs_{second_profile}.md"
-        )
+        comparison_file = run_directory / "comparisons" / f"{first_profile}_vs_{second_profile}.md"
         write_comparison_report(
             run_directory / first_profile / "evaluation.json",
             run_directory / second_profile / "evaluation.json",
@@ -94,9 +89,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Сравнение профилей агента на одном наборе сценариев с Qwen и MLflow"
     )
-    parser.add_argument(
-        "--run-directory", type=Path, default=Path("runtime/course-experiments")
-    )
+    parser.add_argument("--run-directory", type=Path, default=Path("runtime/course-experiments"))
     parser.add_argument(
         "--profiles",
         nargs="+",
@@ -111,12 +104,8 @@ def main():
         return 2
     print("Reports:", arguments.run_directory / "course_runs.json")
     if campaign["completed"]:
-        print(
-            "Qualified candidates:", ", ".join(campaign["qualified_profiles"]) or "none"
-        )
-        print(
-            "No release published. Review the comparison and choose a qualified version."
-        )
+        print("Qualified candidates:", ", ".join(campaign["qualified_profiles"]) or "none")
+        print("No release published. Review the comparison and choose a qualified version.")
         return 0
     return 2
 

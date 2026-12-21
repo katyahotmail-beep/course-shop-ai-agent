@@ -1,18 +1,27 @@
 # Оценка и выпуск агента в MLflow и Airflow
 
-[Сохраненный выпуск](../artifacts/dual-5ba8a4200e140ba2-867e4f/RESULTS.md) проверяется командой `python -m ops.ci` без Docker и ключа. Для просмотра результатов откройте [сводку](../artifacts/dual-5ba8a4200e140ba2-867e4f/summary.json). При повторном импорте Airflow использует сохраненные измерения. Проверка опубликованного API обращается к Qwen и расходует токены.
+[Архив выпуска](../artifacts/dual-64b37d3440d24c95-9595d5/RESULTS.md) доступен для изучения без ключа. Для запуска текущей версии используйте измерения с тем же хешем исходников. Проверка опубликованного API обращается к Qwen.
 
 Рабочая копия для сборки должна содержать Git-историю. Команда `python -m ops.windows` подходит только для новой локальной серии в artifacts/qwen-*. Для запуска из PowerShell активируйте окружение из README командой `.\.venv\Scripts\Activate.ps1`. В новых окнах активируйте его заново.
+
+## Как получены результаты 21 декабря
+
+После тестов измерения запустили напрямую командой `python -m eval.campaign --live --env-file <файл-настроек>`. В [метаданных импорта](../artifacts/dual-64b37d3440d24c95-9595d5/import.json) поле `measurement_command` задается в `dual.py` при импорте. Оно указывает стандартную команду `python start.py live`, которая дополнительно запускает тесты перед вызовом того же модуля оценки. Версии Python в манифесте и при импорте относятся к разным этапам.
+
+Локальная проверка `python -m ops.ci` сверяет опубликованные версии, контрольные суммы оценок, пороги, активную версию и признак сохранности результатов при повторе. Для проверки блокировки baseline откройте [решение](../artifacts/dual-64b37d3440d24c95-9595d5/baseline/validation.json). Переключение версий подтверждают [три серии HTTP-запросов](../artifacts/dual-64b37d3440d24c95-9595d5/RESULTS.md). Команда проверки не запускает DAG и контейнеры заново.
 
 ## Запуск
 
 Нужны Git, Python 3.11 или 3.12 с requirements.txt, Docker Desktop в режиме Linux, доступ к реестру образов и пакетам при первой сборке. Подготовьте .env по README.
 
-Для повторной интеграции в чистом клоне используйте сохраненные файлы. Укажите в .env те же модель, ревизию и параметры генерации. Для стандартного образа выполните
+Чтобы повторить интеграцию на приложенных данных, задайте `$measurements = "./artifacts/dual-64b37d3440d24c95-9595d5/measurements"` и перейдите к разделу сборки с Bookworm. Эта команда импорта повторно обращается к Qwen только для проверки развернутого API.
+
+Для оценки с нуля нужен доступ к модели. По согласованию с владельцем ключа выполните `python start.py live --env-file .env` один раз. Для обработки новой серии используйте команды ниже. Для Bookworm выполните только выбор каталога и затем перейдите к следующему разделу.
 
 ```powershell
 python dual.py check
-$measurements = "artifacts/dual-5ba8a4200e140ba2-867e4f/measurements"
+$measurements = (Get-ChildItem .\artifacts -Directory -Filter 'qwen-*' | Sort-Object Name -Descending | Select-Object -First 1).FullName
+if (!$measurements) { throw "Сначала выполните оценку текущей версии" }
 python dual.py import --from-dir $measurements --env-file .env
 ```
 
@@ -20,11 +29,11 @@ python dual.py import --from-dir $measurements --env-file .env
 
 ## Сборка с Bookworm
 
-После сбоя локального хранилища Docker базовый образ python:3.11-slim на машине проверки выдавал exec format error. В [проверенной сборке](../artifacts/dual-5ba8a4200e140ba2-867e4f/build-environment.json) использовались отдельный сборщик Buildx и python:3.11-slim-bookworm. Для повторения этого варианта вместо стандартного импорта выполните в корне клона
+После сбоя локального хранилища Docker базовый образ python:3.11-slim на машине проверки выдавал exec format error. В [выпуске от 21 декабря](../artifacts/dual-64b37d3440d24c95-9595d5/RESULTS.md) использовались отдельный сборщик Buildx и python:3.11-slim-bookworm. Для повторения этого варианта вместо стандартного импорта выполните в корне клона
 
 ```powershell
 docker buildx create --name course-clean-builder --driver docker-container
-python dual.py import --from-dir artifacts/dual-5ba8a4200e140ba2-867e4f/measurements --env-file .env --bookworm-builder course-clean-builder
+python dual.py import --from-dir $measurements --env-file .env --bookworm-builder course-clean-builder
 ```
 
 Если сборщик уже существует, пропустите первую команду. Для API временный Dockerfile создается в памяти из Git-архива. Меняется только базовый образ. Оба образа собираются для linux/amd64. Новые теги включают идентификатор текущего коммита. Теги базовых образов со временем могут изменяться. Совпадение source_hash подтверждает версию файлов агента, но не побайтовое совпадение образов.

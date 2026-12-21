@@ -1,0 +1,44 @@
+{
+  "release_id": "shop-agent-v1",
+  "registry_name": "shop-agent",
+  "registry_version": "1",
+  "run_id": "f4b6a0f8371e4e53b788cc94f84610ef",
+  "profile": "candidate",
+  "model": "qwen3.6-27b",
+  "model_revision": "unspecified",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "timeout": 240.0
+  },
+  "limits": {
+    "max_model_calls": 3,
+    "max_output_tokens_per_call": 8192,
+    "max_read_retries": 0,
+    "max_tool_calls": 3
+  },
+  "version_fingerprint": "7520a2957dc87801dd58ce9e7af31ab36ce370c4a0fd1b93f92cee8fa46029a7",
+  "data_sha256": {
+    "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+    "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+    "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+    "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+  },
+  "eval_files": {
+    "cases.jsonl": "b5695fec6ed1f0b7389b711f2a73c617f5a99fca2549199706dca57810cb829a",
+    "holdout.jsonl": "69dbf90e7085e659ac3581800c5d24338ffc3967a48519a8524890ac48935ba2",
+    "course_regression.jsonl": "e6c7e906421a2c67eb9f19e1c1e24f17f8da82842a5460e7a973bbd0da89825c"
+  },
+  "source_hash": "a76c3cb6091386e458799345141ad89182cf7f3df14f80468fbdd5ac7bac5378",
+  "git_commit": "dc35fdc56f49c163621b173645f5646e54fd2527",
+  "eval_sha256": "e0bef21fd1b74e907ebbf26a42241f9dbd049c34fbeaffb98921698fc7dc0efb",
+  "evaluation_sha256": "33a062f671190dcfa3c1de8b34404b83eb2e3eb17938e361cdf3a5943d2db54c",
+  "champion_reference": null,
+  "relative_gate": {
+    "status": "not_applicable",
+    "max_core_loss": 1,
+    "candidate_core_successes": 60,
+    "champion_core_successes": null,
+    "minimum_relative_core_successes": null
+  }
+}
