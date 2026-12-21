@@ -1,0 +1,111 @@
+{
+  "overall": {
+    "requests": 8,
+    "ask_requests": 5,
+    "versions": {
+      "shop-agent-v2": 8
+    },
+    "levels": {
+      "INFO": 7,
+      "WARNING": 1
+    },
+    "status": {
+      "http_200": 3,
+      "http_422": 1,
+      "email_required": 1,
+      "order": 1,
+      "doc_answer": 1,
+      "doc_not_found": 1
+    },
+    "mean_ask_ms": 1304.1,
+    "p95_ask_ms": 2110.61,
+    "ask_latency_samples": 5,
+    "server_errors": 0,
+    "server_error_rate": 0.0,
+    "ask_server_errors": 0,
+    "ask_server_error_rate": 0.0,
+    "ask_refusals": 1,
+    "ask_refusal_rate": 0.2,
+    "ask_limits": 0,
+    "ask_limit_rate": 0.0,
+    "repeat_stop_asks": 0,
+    "repeat_stop_rate": 0.0,
+    "guarded_asks": 0,
+    "guarded_ask_rate": 0.0,
+    "model_call_samples": 4,
+    "mean_model_calls": 1.0,
+    "tool_call_samples": 4,
+    "mean_tool_calls": 0.75,
+    "read_retry_asks": 0,
+    "read_recovered_asks": 0,
+    "cache_reported_asks": 0,
+    "cached_prompt_tokens": null,
+    "prompt_tokens": 1419,
+    "completion_tokens": 458,
+    "token_samples": 4,
+    "mean_tokens_per_measured_ask": 469.25,
+    "estimated_token_requests": 0,
+    "feedback_labeled_asks": 0,
+    "feedback_coverage": 0.0,
+    "feedback_issues": 0,
+    "feedback_issue_rate_among_labeled": null,
+    "reported_issues_per_ask": 0.0,
+    "feedback_issue_categories": {}
+  },
+  "by_version_fingerprint": {
+    "e310bb35d481ab8c26a7b2ae70c8c31230a7a5d30cf7b122a6fcfbb1ba167017": {
+      "requests": 8,
+      "ask_requests": 5,
+      "versions": {
+        "shop-agent-v2": 8
+      },
+      "levels": {
+        "INFO": 7,
+        "WARNING": 1
+      },
+      "status": {
+        "http_200": 3,
+        "http_422": 1,
+        "email_required": 1,
+        "order": 1,
+        "doc_answer": 1,
+        "doc_not_found": 1
+      },
+      "mean_ask_ms": 1304.1,
+      "p95_ask_ms": 2110.61,
+      "ask_latency_samples": 5,
+      "server_errors": 0,
+      "server_error_rate": 0.0,
+      "ask_server_errors": 0,
+      "ask_server_error_rate": 0.0,
+      "ask_refusals": 1,
+      "ask_refusal_rate": 0.2,
+      "ask_limits": 0,
+      "ask_limit_rate": 0.0,
+      "repeat_stop_asks": 0,
+      "repeat_stop_rate": 0.0,
+      "guarded_asks": 0,
+      "guarded_ask_rate": 0.0,
+      "model_call_samples": 4,
+      "mean_model_calls": 1.0,
+      "tool_call_samples": 4,
+      "mean_tool_calls": 0.75,
+      "read_retry_asks": 0,
+      "read_recovered_asks": 0,
+      "cache_reported_asks": 0,
+      "cached_prompt_tokens": null,
+      "prompt_tokens": 1419,
+      "completion_tokens": 458,
+      "token_samples": 4,
+      "mean_tokens_per_measured_ask": 469.25,
+      "estimated_token_requests": 0,
+      "feedback_labeled_asks": 0,
+      "feedback_coverage": 0.0,
+      "feedback_issues": 0,
+      "feedback_issue_rate_among_labeled": null,
+      "reported_issues_per_ask": 0.0,
+      "feedback_issue_categories": {}
+    }
+  },
+  "feedback_unmatched_in_window": 0
+}

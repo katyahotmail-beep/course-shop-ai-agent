@@ -1,23 +1,28 @@
-"""Use the old measurements if present, with no silent restart of an incomplete run."""
-from pathlib import Path
-import sys
+"""Импорт последней локальной серии измерений без повторной оценки."""
+
 import subprocess
+import sys
+
 from app.config import ROOT
+from ops.verify import PROFILES
+
 
 def main():
-    def run(*cmd):
-        subprocess.run([sys.executable,*cmd],check=True,cwd=ROOT)
-    run('dual.py','check')
-    subprocess.run(['docker','info','--format','{{.ServerVersion}}'],check=True)
-    batches=sorted((ROOT/'artifacts').glob('qwen-*'),key=lambda f:f.name)
-    if batches:
-        latest=batches[-1]
-        if not all((latest/(name+'.json')).is_file() for name in ['baseline','candidate','candidate-verified']):
-            raise SystemExit('Оценка ещё не завершена. Повторите команду после окончания start.py live. '+str(latest))
-        print('Повторное использование',latest,flush=True)
-        run('dual.py','import','--from-dir',str(latest))
-    else:
-        raise SystemExit('Нет локальных измерений. Для импорта укажите python dual.py import --from-dir ПУТЬ --env-file .env. Для новой оценки выполните python dual.py live --env-file .env.')
+    measurements = max((ROOT / "artifacts").glob("qwen-*"), default=None)
+    if measurements is None:
+        raise SystemExit("Для импорта сохраненного выпуска используйте инструкцию docs/llmops.md.")
 
-if __name__=='__main__':
+    for profile in PROFILES:
+        if not (measurements / (profile + ".json")).is_file():
+            raise SystemExit(f"Серия измерений не завершена. Отсутствует {profile}.json в {measurements}")
+
+    subprocess.run([sys.executable, "dual.py", "check"], cwd=ROOT, check=True)
+    subprocess.run(
+        [sys.executable, "dual.py", "import", "--from-dir", str(measurements)],
+        cwd=ROOT,
+        check=True,
+    )
+
+
+if __name__ == "__main__":
     main()

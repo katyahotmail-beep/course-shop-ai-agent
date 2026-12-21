@@ -1,0 +1,19 @@
+{
+  "commit": "4a36058ce77f42f60e4c7abaeecd513c4b29b070",
+  "source_hash": "619ee6ffcaa5d4ec45c3fd71bb07f82809ec3975b0dc271508edf04440e2e028",
+  "api_base": "python:3.11-slim-bookworm",
+  "original_api_base": "python:3.11-slim",
+  "ops_dockerfile": "ops/Dockerfile",
+  "builder": "course-clean-builder",
+  "images": {
+    "api": {
+      "image": "course-shop-api:bookworm-test",
+      "image_id": "sha256:217eb256bd804b5c63b3c56859899f69bc11d30731fe4f10a177f9b181069166"
+    },
+    "ops": {
+      "image": "course-shop-ops:clean-test",
+      "image_id": "sha256:bef5ac5e0a060ed17c12fc6551ba7661782ed73f43e3e62c8d14d7f57244ed01"
+    }
+  },
+  "note": "API built with an alternative base image. Application source unchanged."
+}

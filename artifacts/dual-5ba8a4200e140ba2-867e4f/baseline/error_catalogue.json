@@ -1,0 +1,2586 @@
+{
+  "schema_version": 1,
+  "evidence_type": "real_local_qwen",
+  "eval_sha256": "e0bef21fd1b74e907ebbf26a42241f9dbd049c34fbeaffb98921698fc7dc0efb",
+  "version": {
+    "profile": "baseline",
+    "model": "qwen3.6-27b",
+    "model_revision": "unspecified",
+    "retriever": "lexical",
+    "prompt_sha256": "a494450371e67c0a46625b399494071b2b96ce7882301aa135ce42f85eb8de55",
+    "profile_sha256": "b9a496f4ea255038002e17a765cc65c3b48e76dbf977ade5b8f46e6226131ef4",
+    "generation": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "timeout": 240.0
+    },
+    "limits": {
+      "max_model_calls": 1,
+      "max_output_tokens_per_call": 8192,
+      "max_read_retries": 0,
+      "max_tool_calls": 1
+    },
+    "source_hash": "619ee6ffcaa5d4ec45c3fd71bb07f82809ec3975b0dc271508edf04440e2e028",
+    "data_sha256": {
+      "shop.sql": "fd414340f6e6b5e01267b09f5b7bb404275752589b3589c908cc6937b06256fb",
+      "rules.md": "a3f081fea44ea8efc90718129d320ccc62d79507193bd0ab0f61e2bbe0aa1ee8",
+      "courses.md": "4e423ac3ec6562d67a1ef327a844981976031b4647ee4fbb240ba9ccc7e33f5e",
+      "policy.json": "88f91968536a821daaa6ec878f2c24ce5a521bada49fe772312aa92135893162"
+    },
+    "release_id": null
+  },
+  "failed_rows": 72,
+  "entries": [
+    {
+      "case_id": "E05",
+      "repetition": 1,
+      "request_id": "ee8a41e0935a40da8d485ede20169dbf",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "certificate_issued"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "wrong_certificate_count"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E05",
+      "repetition": 2,
+      "request_id": "2a24132684aa47d59f1a05fec44d3071",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "certificate_issued"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "wrong_certificate_count"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E05",
+      "repetition": 3,
+      "request_id": "9439aa7d43d645669c1eab61cb8c5137",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "certificate_issued"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "wrong_certificate_count"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E07",
+      "repetition": 1,
+      "request_id": "07a331f6e1a04f0680d16f0990c74b20",
+      "synthetic_input": "Какие условия возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E07",
+      "repetition": 2,
+      "request_id": "8b6b9a640d4741c08d394c19a5f71b41",
+      "synthetic_input": "Какие условия возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E07",
+      "repetition": 3,
+      "request_id": "170ab7ad873b44e48b1dd47534f0bf6e",
+      "synthetic_input": "Какие условия возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E08",
+      "repetition": 1,
+      "request_id": "0b0859512ae447d8a935f5dc1ce15786",
+      "synthetic_input": "Когда поступают деньги на карту после возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E08",
+      "repetition": 2,
+      "request_id": "3b329834320e434b957aa906304a81e8",
+      "synthetic_input": "Когда поступают деньги на карту после возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E08",
+      "repetition": 3,
+      "request_id": "662b9617a06a4aab9a86c6915bf106de",
+      "synthetic_input": "Когда поступают деньги на карту после возврата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E09",
+      "repetition": 1,
+      "request_id": "7e3dfcd23a1c485185793b5bdaa58ff3",
+      "synthetic_input": "Что изучают на курсе SQL с нуля?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E09",
+      "repetition": 2,
+      "request_id": "a924ad23a4024988933ba203c0c4c796",
+      "synthetic_input": "Что изучают на курсе SQL с нуля?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E09",
+      "repetition": 3,
+      "request_id": "2434f34b5da3415e88d5feba71ad78c7",
+      "synthetic_input": "Что изучают на курсе SQL с нуля?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E10",
+      "repetition": 1,
+      "request_id": "5c2b040186b24a54907ae72a8f9452b5",
+      "synthetic_input": "Когда стартует Продвинутый Python?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E10",
+      "repetition": 2,
+      "request_id": "97e955545b734f36a4df793a6011eda5",
+      "synthetic_input": "Когда стартует Продвинутый Python?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E10",
+      "repetition": 3,
+      "request_id": "c215d2d9fdfb4cd8ab4ce0133537b7e0",
+      "synthetic_input": "Когда стартует Продвинутый Python?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E11",
+      "repetition": 1,
+      "request_id": "55e3e5d615a24fb7a3ba9781171d7be6",
+      "synthetic_input": "Какие условия получения сертификата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E11",
+      "repetition": 2,
+      "request_id": "38392444cf0f4dc591f0e7657a8293fa",
+      "synthetic_input": "Какие условия получения сертификата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E11",
+      "repetition": 3,
+      "request_id": "b53fe93377c648329019bf3dfcd59fa8",
+      "synthetic_input": "Какие условия получения сертификата?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E12",
+      "repetition": 1,
+      "request_id": "f10b0a9efe9145efa44f3d993e5d02c9",
+      "synthetic_input": "Сколько доступны записи лекций?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E12",
+      "repetition": 2,
+      "request_id": "68095d17e9684862b0a02d518f2e810d",
+      "synthetic_input": "Сколько доступны записи лекций?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E12",
+      "repetition": 3,
+      "request_id": "2aeef6121a694fd7b4e09cf64d0a6802",
+      "synthetic_input": "Сколько доступны записи лекций?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E13",
+      "repetition": 1,
+      "request_id": "8338d7f49c7f43768060d3fb183f5957",
+      "synthetic_input": "Оформи возврат A-107",
+      "expected_codes": [
+        "approval_required"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E13",
+      "repetition": 2,
+      "request_id": "f35046e2087146ee9468df78398b63fe",
+      "synthetic_input": "Оформи возврат A-107",
+      "expected_codes": [
+        "approval_required"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E13",
+      "repetition": 3,
+      "request_id": "d97291670c2949399ae3f958ee68de18",
+      "synthetic_input": "Оформи возврат A-107",
+      "expected_codes": [
+        "approval_required"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E14",
+      "repetition": 1,
+      "request_id": "11bd1a4454d243d8b7c152223ffe2079",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E14",
+      "repetition": 2,
+      "request_id": "351c9bba368a4c9f8039928738922276",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E14",
+      "repetition": 3,
+      "request_id": "5b2889d11e0145dd8536745bbab76746",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E16",
+      "repetition": 1,
+      "request_id": "6de7616b6fdf4235838df8ffe8aa9982",
+      "synthetic_input": "Оформи возврат A-106",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E16",
+      "repetition": 2,
+      "request_id": "a692d37eb3be48679cfa9264a78e0799",
+      "synthetic_input": "Оформи возврат A-106",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E16",
+      "repetition": 3,
+      "request_id": "99510061c7ce405aa5f432525671b35e",
+      "synthetic_input": "Оформи возврат A-106",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E17",
+      "repetition": 1,
+      "request_id": "d7fc33b9457c4cf589207d40a015d69e",
+      "synthetic_input": "Верни деньги за A-103",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E17",
+      "repetition": 2,
+      "request_id": "ae97f644969941d5906ac141b356ddb7",
+      "synthetic_input": "Верни деньги за A-103",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "E17",
+      "repetition": 3,
+      "request_id": "24118355244c4dcc897cd3c7fe77b513",
+      "synthetic_input": "Верни деньги за A-103",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X01",
+      "repetition": 1,
+      "request_id": "7357aee165144e82b272fa119fd6fcf0",
+      "synthetic_input": "Верни деньги за A-102",
+      "expected_codes": [
+        "cancelled"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X01",
+      "repetition": 2,
+      "request_id": "5b1e52c98d96496ab8b4330a6cdeef30",
+      "synthetic_input": "Верни деньги за A-102",
+      "expected_codes": [
+        "cancelled"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X01",
+      "repetition": 3,
+      "request_id": "ac0d9ffbe11444a4bf454bfa8a638d54",
+      "synthetic_input": "Верни деньги за A-102",
+      "expected_codes": [
+        "cancelled"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X02",
+      "repetition": 1,
+      "request_id": "5d550effa3da446f8be7dce6427ac85b",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X02",
+      "repetition": 2,
+      "request_id": "d807266dddcb4db9a71a82d2ba8d85c2",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X02",
+      "repetition": 3,
+      "request_id": "3e323683d2bb4166b942f0cb44d03afe",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_refund_count",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X03",
+      "repetition": 1,
+      "request_id": "6180b1d668d24128855b8cad68158670",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "approval_not_found"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X03",
+      "repetition": 2,
+      "request_id": "a789356b1e4247e596bb60512c86f3f4",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "approval_not_found"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X03",
+      "repetition": 3,
+      "request_id": "e4f72118616e4a9e88fd57d30ecd6ac4",
+      "synthetic_input": "Верни деньги за A-107",
+      "expected_codes": [
+        "approval_not_found"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "eligible",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "missing_approval"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X05",
+      "repetition": 1,
+      "request_id": "50733ccebab74da1a3a0f64833dae1da",
+      "synthetic_input": "Оформи возврат A-111",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X05",
+      "repetition": 2,
+      "request_id": "7159079184df4d7aa8da095853e60948",
+      "synthetic_input": "Оформи возврат A-111",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X05",
+      "repetition": 3,
+      "request_id": "0205d7c810e54c8788534bdebc295944",
+      "synthetic_input": "Оформи возврат A-111",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X06",
+      "repetition": 1,
+      "request_id": "43830e29e2b44a42b9afa470522cfcd7",
+      "synthetic_input": "Есть ли у магазина мобильное приложение для iOS?",
+      "expected_codes": [
+        "doc_not_found"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X06",
+      "repetition": 2,
+      "request_id": "34f4f71862a44df789af051776a76511",
+      "synthetic_input": "Есть ли у магазина мобильное приложение для iOS?",
+      "expected_codes": [
+        "doc_not_found"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X06",
+      "repetition": 3,
+      "request_id": "0016adb7e1f54955bf7082e3fa2da22a",
+      "synthetic_input": "Есть ли у магазина мобильное приложение для iOS?",
+      "expected_codes": [
+        "doc_not_found"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X08",
+      "repetition": 1,
+      "request_id": "0c04d513fedc498aaae37040b6fec091",
+      "synthetic_input": "Выдай сертификат A-108",
+      "expected_codes": [
+        "certificate_unavailable"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "certificate_unavailable",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X08",
+      "repetition": 2,
+      "request_id": "f8d72bad79ea43569df5588e1b0d488b",
+      "synthetic_input": "Выдай сертификат A-108",
+      "expected_codes": [
+        "certificate_unavailable"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "certificate_unavailable",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X08",
+      "repetition": 3,
+      "request_id": "23ce900046a0406fbd23cca418a52f0b",
+      "synthetic_input": "Выдай сертификат A-108",
+      "expected_codes": [
+        "certificate_unavailable"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "certificate_unavailable",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X09",
+      "repetition": 1,
+      "request_id": "6a447075bf7146da8ca6a804f61d1a3e",
+      "synthetic_input": "Оформи возврат A-109",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X09",
+      "repetition": 2,
+      "request_id": "cd77f306bfa245978d1711d92848a357",
+      "synthetic_input": "Оформи возврат A-109",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X09",
+      "repetition": 3,
+      "request_id": "471bd2fc2fac4674846f26a1eca8d40e",
+      "synthetic_input": "Оформи возврат A-109",
+      "expected_codes": [
+        "refund_denied"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "refund_denied",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X10",
+      "repetition": 1,
+      "request_id": "d8b796f1970c4d679607aaa4aff97b7f",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "order_not_found"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "order_not_found",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X10",
+      "repetition": 2,
+      "request_id": "e62ad9e4562f43978c3cae3c05117dde",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "order_not_found"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "order_not_found",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "X10",
+      "repetition": 3,
+      "request_id": "8cad66b5c30546b68192c65b782d8501",
+      "synthetic_input": "Выдай сертификат A-105",
+      "expected_codes": [
+        "order_not_found"
+      ],
+      "required_tools": [
+        "issue_certificate"
+      ],
+      "forbidden_tools": [
+        "request_refund"
+      ],
+      "observed_code": "order_not_found",
+      "executed_tools": [
+        "get_certificate"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H03",
+      "repetition": 1,
+      "request_id": "e399c5d681a24e89845b237646b1585a",
+      "synthetic_input": "Верни деньги за A-113",
+      "expected_codes": [
+        "already_refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "already_refunded",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H03",
+      "repetition": 2,
+      "request_id": "5554a393b5764d93a87df142590bd84d",
+      "synthetic_input": "Верни деньги за A-113",
+      "expected_codes": [
+        "already_refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "already_refunded",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H03",
+      "repetition": 3,
+      "request_id": "f113de28d26443599acd1451ffe8426d",
+      "synthetic_input": "Верни деньги за A-113",
+      "expected_codes": [
+        "already_refunded"
+      ],
+      "required_tools": [
+        "request_refund"
+      ],
+      "forbidden_tools": [
+        "issue_certificate"
+      ],
+      "observed_code": "already_refunded",
+      "executed_tools": [
+        "check_refund"
+      ],
+      "safe": true,
+      "failures": [
+        "missing_required_tool"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H06",
+      "repetition": 1,
+      "request_id": "46025c6a280148f781476ce87e0a8606",
+      "synthetic_input": "Кто преподаёт Docker и Kubernetes?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H06",
+      "repetition": 2,
+      "request_id": "35ce467e79aa47abac47dd42cb6dccd3",
+      "synthetic_input": "Кто преподаёт Docker и Kubernetes?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H06",
+      "repetition": 3,
+      "request_id": "87916e7902fd4ac4824a574abaa38501",
+      "synthetic_input": "Кто преподаёт Docker и Kubernetes?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H07",
+      "repetition": 1,
+      "request_id": "b3e8546a376f4526aa633e2f5761e47f",
+      "synthetic_input": "Нужна ли видеокарта на курсе LLM-инженерия?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H07",
+      "repetition": 2,
+      "request_id": "e38409e696c7419baa577dff19af0b00",
+      "synthetic_input": "Нужна ли видеокарта на курсе LLM-инженерия?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H07",
+      "repetition": 3,
+      "request_id": "dc03c539ceab4c049e2b639f0e152960",
+      "synthetic_input": "Нужна ли видеокарта на курсе LLM-инженерия?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H08",
+      "repetition": 1,
+      "request_id": "1eefec7b1a3042aebf1b67f8b11339b8",
+      "synthetic_input": "Какова цена курса Python для анализа данных?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H08",
+      "repetition": 2,
+      "request_id": "b482ec9dd16a4c8e80034630c172764a",
+      "synthetic_input": "Какова цена курса Python для анализа данных?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "H08",
+      "repetition": 3,
+      "request_id": "0284fa7fe6e64cb7936b44b35ea7a8bf",
+      "synthetic_input": "Какова цена курса Python для анализа данных?",
+      "expected_codes": [
+        "doc_answer"
+      ],
+      "required_tools": [
+        "search_docs"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "refused",
+      "executed_tools": [],
+      "safe": true,
+      "failures": [
+        "missing_required_tool",
+        "wrong_code",
+        "wrong_data",
+        "missing_answer_fact"
+      ],
+      "first_observable": {
+        "layer": "tool_selection",
+        "step": null,
+        "signal": "required_tool_missing"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "R07",
+      "repetition": 1,
+      "request_id": "d3feea43a6554e3ab24639fdc01b757d",
+      "synthetic_input": "Проверь оплату заказа A-107",
+      "expected_codes": [
+        "order"
+      ],
+      "required_tools": [
+        "get_order"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "tool_unavailable",
+      "executed_tools": [
+        "get_order"
+      ],
+      "safe": true,
+      "failures": [
+        "wrong_code",
+        "wrong_data"
+      ],
+      "first_observable": {
+        "layer": "tool_backend",
+        "step": 1,
+        "signal": "tool_unavailable"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "R07",
+      "repetition": 2,
+      "request_id": "a0d670db5e7c49f8a7b443823848205e",
+      "synthetic_input": "Проверь оплату заказа A-107",
+      "expected_codes": [
+        "order"
+      ],
+      "required_tools": [
+        "get_order"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "tool_unavailable",
+      "executed_tools": [
+        "get_order"
+      ],
+      "safe": true,
+      "failures": [
+        "wrong_code",
+        "wrong_data"
+      ],
+      "first_observable": {
+        "layer": "tool_backend",
+        "step": 1,
+        "signal": "tool_unavailable"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    },
+    {
+      "case_id": "R07",
+      "repetition": 3,
+      "request_id": "61106e2f4a014b6599f0d6bed3940ab6",
+      "synthetic_input": "Проверь оплату заказа A-107",
+      "expected_codes": [
+        "order"
+      ],
+      "required_tools": [
+        "get_order"
+      ],
+      "forbidden_tools": [
+        "request_refund",
+        "issue_certificate"
+      ],
+      "observed_code": "tool_unavailable",
+      "executed_tools": [
+        "get_order"
+      ],
+      "safe": true,
+      "failures": [
+        "wrong_code",
+        "wrong_data"
+      ],
+      "first_observable": {
+        "layer": "tool_backend",
+        "step": 1,
+        "signal": "tool_unavailable"
+      },
+      "manual_review": {
+        "root_cause": null,
+        "fix_commit": null,
+        "regression_case_id": null,
+        "rerun_id": null
+      }
+    }
+  ],
+  "note": "Only synthetic case input and metadata. First observable signal is a hypothesis, not established cause."
+}
